@@ -5,5 +5,5 @@ export const metadata: Metadata = {
 };
 
 export default function LoginLayout({ children }: LayoutProps<"/login">) {
-  return children;
+  return <>{children}</>;
 }

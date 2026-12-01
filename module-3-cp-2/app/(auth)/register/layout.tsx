@@ -5,5 +5,5 @@ export const metadata: Metadata = {
 };
 
 export default function RegisterLayout({ children }: LayoutProps<"/register">) {
-  return children;
+  return <>{children}</>;
 }
