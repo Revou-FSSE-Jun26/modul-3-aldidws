@@ -14,7 +14,7 @@ The app is built entirely on the Next.js App Router and talks to an external RES
 
 ### Storefront
 
-- **Home** — landing view with a full-width hero image, a benefits bar, a **vehicle fitment selector** (brand → series → model → engine), and a featured product grid with live search, category filter, and sort.
+- **Home** — landing view with an auto-advancing image carousel (HeroSlider), a benefits bar, a **vehicle fitment selector** (brand → series → model → engine), and a featured product grid with live search, category filter, and sort.
 - **Product listing** (`/products`) — full catalog with **live search filtering** as you type.
 - **Product detail** (`/products/[id]`) — per-product page with an "add to cart" action; unknown ids resolve to a `not-found` state.
 - **Category listing** (`/categories`) — browse all categories, then view the products within each one (`/categories/[categories_id]`).
@@ -31,7 +31,7 @@ The app is built entirely on the Next.js App Router and talks to an external RES
 
 ### Authentication & account
 
-- **Register** (`/auth/register`) and **Login** (`/auth/login`) — backed by the auth API, with a show/hide password field.
+- **Register** (`/register`) and **Login** (`/login`) — backed by the auth API, with a show/hide password field.
 - **Profile** (`/profile`) — signed-in user details, with optional server-side token re-verification.
 - **Role-aware UI** — admin vs. customer navigation and access, derived from the user's role.
 - Session (token + user) persisted to `localStorage`, so you stay logged in across reloads.
@@ -188,46 +188,48 @@ Screenshots of the main views live in [`docs/screenshots/`](./docs/screenshots).
 ## Project structure
 
 ```
-app/              App Router pages
-  page.tsx        Home (hero, vehicle selector, product grid with search/sort/filter)
-  layout.tsx      Root layout (wraps the app in CartProvider, Header, Footer)
-  about/          Static about page (brand story, stats, values)
-  products/       Product list + [id] detail (with loading/error)
-  categories/     Category list + [categories_id] detail (with loading/error)
-  cart/           Shopping cart page
-  checkout/       Checkout page (cart -> order)
-  orders/         Orders list + [order_id] detail (requires auth)
-  profile/        Signed-in user profile
-  auth/           Auth route group (shared layout)
-    login/        Login page
-    register/     Register page
-  dashboard/      Admin management area (shared layout)
-    page.tsx      Dashboard overview
-    products/     Product CRUD + [id] edit
-    categories/   Category CRUD + [categories_id] edit
-    orders/       Order management + [order_id] detail
-  admin/
-    dashboard/    Admin dashboard entry
-
-app/                  ← Next.js App Router pages (unchanged)
+app/
+  page.tsx            Home (HeroSlider carousel, vehicle selector, product grid)
+  layout.tsx          Root layout (CartProvider, Header, Footer)
+  about/              Static about page
+  products/           Product list + [id] detail
+  categories/         Category list + [categories_id] detail
+  cart/               Shopping cart
+  checkout/           Checkout (cart -> order)
+  orders/             Orders list + [order_id] detail (requires auth)
+  profile/            Signed-in user profile
+  (auth)/             Auth route group — excluded from URL, pages at /login and /register
+    login/            Login page
+    register/         Register page
+  dashboard/          Admin area (shared layout, AdminGuard)
+    products/         Product CRUD + [id] edit
+    categories/       Category CRUD + [categories_id] edit
+    orders/           Order management + [order_id] detail
 components/
-  layout/             ← Header, Footer, AppShell, DashboardShell
-  ui/                 ← Card, ProductCard, HeroSlider, SearchBar, PasswordInput, ErrorState, Field
-  dashboard/          ← AddProductForm, EditProductForm, DeleteProductForm, ProductEditSection,
-                         AddCategoryForm, EditCategoryForm, DeleteCategoryForm
-  AdminGuard.tsx      ← auth guard (stays at root)
+  layout/             Header, Footer, DashboardShell, MobileBottomNav
+  ui/                 Card, ProductCard, ProductGrid, HeroSlider, PasswordInput, ErrorState
+  dashboard/          AddProductForm, EditProductForm, DeleteProductForm,
+                      AddCategoryForm, EditCategoryForm, DeleteCategoryForm
+  AdminGuard.tsx      Role guard — redirects non-admins to home
 context/
-  CartContext.tsx     ← CartContext, CartProvider, CartItem
+  CartContext.tsx     CartContext, CartProvider, CartItem
 hooks/
-  useAuth.ts          ← authentication hook
-  useCart.ts          ← cart hook
+  useAuth.ts          Authentication hook
+  useCart.ts          Cart hook
 lib/
-  api.ts              ← API client
-  auth.ts             ← auth utilities
-  types.ts            ← shared TypeScript types
-  product-fitment.ts  ← fitment matching logic
-  vehicle-data.ts     ← BMW vehicle data
-  orderForm.ts        ← order form types, validation, field configs
+  api.ts              API client (getProducts, getCategories, orders, admin writes)
+  auth.ts             Auth utilities (login, register, getMe)
+  types.ts            Shared TypeScript types
+  product-fitment.ts  Fitment matching logic
+  vehicle-data.ts     BMW vehicle hierarchy (brands -> series -> models -> engines)
+  orderForm.ts        Order form types, validation, field configs
+e2e/
+  bug-condition.spec.ts   Exploration tests (R3, R6, R8, A1, A7, A10, F8)
+  preservation.spec.ts    Preservation tests (3.1-3.8)
+  routing.spec.ts         Auth routes, titles, live search
+  auth.spec.ts            Authentication flows
+  admin.spec.ts           Admin dashboard flows
+  shopping.spec.ts        Shopping flows
 ```
 
 ## API notes
