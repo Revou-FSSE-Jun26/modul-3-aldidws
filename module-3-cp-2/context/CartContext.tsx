@@ -117,7 +117,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       updateQuantity,
       clear,
     };
-  }, [items]);
+  }, [items, addItem, removeItem, updateQuantity, clear]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

@@ -48,19 +48,24 @@ function readStoredToken(): string | null {
 }
 
 export function useAuth(verify = false): AuthState {
-  const [token, setToken] = useState<string | null>(readStoredToken);
-  const [user, setUser] = useState<User | null>(readStoredUser);
-  const [status, setStatus] = useState<AuthStatus>(() => {
-    if (typeof window === "undefined") return "loading";
-    try {
-      const t = localStorage.getItem("token");
-      if (!t) return "unauthenticated";
-      if (verify) return "loading";
-      return localStorage.getItem("user") ? "authenticated" : "unauthenticated";
-    } catch {
-      return "unauthenticated";
+  const [token, setToken] = useState<string | null>(null);
+  const [user, setUser] = useState<User | null>(null);
+  const [status, setStatus] = useState<AuthStatus>("loading");
+
+  // Hydrate auth state from localStorage on mount (runs client-side only).
+  useEffect(() => {
+    const storedToken = readStoredToken();
+    const storedUser = readStoredUser();
+    setToken(storedToken);
+    setUser(storedUser);
+    if (!storedToken) {
+      setStatus("unauthenticated");
+    } else if (storedToken && storedUser) {
+      setStatus("authenticated");
+    } else {
+      setStatus("unauthenticated");
     }
-  });
+  }, []);
 
   const logout = useCallback(() => {
     try {
@@ -88,6 +93,8 @@ export function useAuth(verify = false): AuthState {
         if (cancelled) return;
         setUser(fresh);
         try {
+          // SECURITY NOTE: Token stored in localStorage is accessible to JS and vulnerable to XSS.
+          // TODO: Replace with HttpOnly cookies via a Next.js Route Handler in production.
           localStorage.setItem(USER_KEY, JSON.stringify(fresh));
         } catch {
         }
