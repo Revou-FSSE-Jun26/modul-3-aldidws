@@ -49,8 +49,7 @@ export default function Header() {
   const { totalItems } = useCart();
   const { status, logout, user, isAdmin: isAdminRaw } = useAuth(true);
 
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => { setMounted(true); }, []);
+  const [mounted] = useState(() => typeof window !== "undefined");
   const isAdmin = mounted && isAdminRaw;
   const isAuthenticated = mounted && status === "authenticated";
 
@@ -87,6 +86,7 @@ export default function Header() {
 
   // Close dropdown on navigation
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCategoriesOpen(false);
   }, [pathname]);
 

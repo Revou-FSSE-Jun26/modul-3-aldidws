@@ -12,7 +12,6 @@ import {
   LogOut,
   UserRound,
 } from "lucide-react";
-import { useEffect } from "react";
 
 const NAV_ITEMS = [
   { href: "/dashboard",            label: "Overview",   icon: LayoutDashboard, exact: true  },

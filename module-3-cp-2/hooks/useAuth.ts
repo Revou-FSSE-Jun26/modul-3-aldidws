@@ -48,24 +48,15 @@ function readStoredToken(): string | null {
 }
 
 export function useAuth(verify = false): AuthState {
-  const [token, setToken] = useState<string | null>(null);
-  const [user, setUser] = useState<User | null>(null);
-  const [status, setStatus] = useState<AuthStatus>("loading");
-
-  // Hydrate auth state from localStorage on mount (runs client-side only).
-  useEffect(() => {
+  const [token, setToken] = useState<string | null>(() => readStoredToken());
+  const [user, setUser] = useState<User | null>(() => readStoredUser());
+  const [status, setStatus] = useState<AuthStatus>(() => {
     const storedToken = readStoredToken();
     const storedUser = readStoredUser();
-    setToken(storedToken);
-    setUser(storedUser);
-    if (!storedToken) {
-      setStatus("unauthenticated");
-    } else if (storedToken && storedUser) {
-      setStatus("authenticated");
-    } else {
-      setStatus("unauthenticated");
-    }
-  }, []);
+    if (!storedToken) return "unauthenticated";
+    if (storedToken && storedUser) return "authenticated";
+    return "unauthenticated";
+  });
 
   const logout = useCallback(() => {
     try {

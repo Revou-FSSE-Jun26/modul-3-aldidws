@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import DeleteProductForm from "@/components/dashboard/DeleteProductForm";
 import EditProductForm from "@/components/dashboard/EditProductForm";
@@ -14,11 +14,7 @@ export default function AdminProductActions({
   product,
 }: AdminProductActionsProps) {
   const { isAdmin } = useAuth();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const [mounted] = useState(() => typeof window !== "undefined");
 
   if (!mounted || !isAdmin) return null;
 

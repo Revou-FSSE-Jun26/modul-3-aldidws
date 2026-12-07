@@ -1,0 +1,378 @@
+{
+  "pbtResults": {
+    "1. Write bug condition exploration tests (BEFORE implementing any fix)": {
+      "status": "passed",
+      "failingExample": "All 12 exploration assertions FAILED on the unfixed code (the SUCCESS case — every defect reproduced). Concrete counterexamples:\n- R3: /products has no ProductGrid (getByTestId('product-grid') not found) and still renders HeroSlider.\n- R6 quantity: no \"increase quantity\" +/- control exists on ProductCard, so the chosen quantity (3) cannot be selected; addItem always receives the useState(1) default.\n- R6 mobile: at 375px viewport the \"Add to Cart\" action is not visible (block is `hidden md:block`).\n- R8: after typing \"engine\" into the header search without submitting, URL stays \"http://localhost:3000/products\" (no live ?q=; expected /[?&]q=engine/).\n- A1: GET /login -> 404 and GET /register -> 404 (pages live at /auth/login, /auth/register).\n- A7: document.title is the bare \"RevoShop\" default on /cart, /checkout, /orders, /profile (expected \"X | RevoShop\").\n- A10: getProducts params are \"cacheOptions?: CacheOptions,\" only — no search/category filter arg; app/products/page.tsx calls getProducts() bare, so no query string reaches Flask.\n- F8: a guest loading /cart stays at \"http://localhost:3000/cart\" (no on-load redirect to /login).",
+      "lastRunTimestamp": 1793633480285
+    },
+    "2. Write preservation property tests (BEFORE implementing any fix)": {
+      "status": "passed",
+      "lastRunTimestamp": 1793634266360
+    },
+    "9.1 Verify the bug condition exploration tests now pass": {
+      "status": "passed",
+      "lastRunTimestamp": 1793636880939
+    },
+    "9.2 Verify the preservation tests still pass": {
+      "status": "passed",
+      "lastRunTimestamp": 1793637036400
+    }
+  },
+  "executionHistory": {
+    "0. Re-read the bundled Next.js guides before writing any routing/metadata/layout code": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631892458
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631904394
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631991063
+      }
+    ],
+    "1. Write bug condition exploration tests (BEFORE implementing any fix)": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631893018
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631999546
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793633581433
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing any fix)": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631893196
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793633585753
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793634293793
+      }
+    ],
+    "3.1 Create `components/ui/ProductGrid.tsx` and recompose `/products`": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631893374
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793634303338
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793634417246
+      }
+    ],
+    "4.1 Add clamped +/- controls and show the cart block on all viewports in `components/ui/ProductCard.tsx`": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631893534
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793634422249
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793634499104
+      }
+    ],
+    "5.1 Implement debounced live search in `components/layout/Header.tsx` and remove the orphaned component": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631893691
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793634503677
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793634696018
+      }
+    ],
+    "6.1 Convert `app/auth/` to the `(auth)` route group and delete the dead admin route": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631893864
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793634700536
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793634909826
+      }
+    ],
+    "6.2 Update every in-app `Link href` to `/login` / `/register` (A1 inventory)": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631894025
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793634914095
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793635133791
+      }
+    ],
+    "6.3 Update every `router.replace` / `router.push` redirect to `/login` and add the on-load `/cart` guard (F8 inventory)": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631894189
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793635139084
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793635294709
+      }
+    ],
+    "7.1 Add `metadata` to titleless server pages": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631894386
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793635299090
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793635418472
+      }
+    ],
+    "7.2 Add server `layout.tsx` siblings exporting `metadata` for titleless client pages": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631894533
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793635423179
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793635579517
+      }
+    ],
+    "8.1 Confirm the real Flask query-param names BEFORE wiring `getProducts`": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631894684
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793635584657
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793635774186
+      }
+    ],
+    "8.2 Extend `getProducts` and pass filters from `/products`": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631894840
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793635778700
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793635935166
+      }
+    ],
+    "9.1 Verify the bug condition exploration tests now pass": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631895006
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793635946656
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793636907250
+      }
+    ],
+    "9.2 Verify the preservation tests still pass": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631895157
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793636911771
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793637060629
+      }
+    ],
+    "9.3 Update the Playwright e2e specs that hard-code the old `/auth/*` paths": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631895360
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793637065237
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793637500353
+      }
+    ],
+    "9.4 Run the verification commands from `module-3-cp-2/`": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631895511
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793637505291
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793637767193
+      }
+    ],
+    "10. Checkpoint — Ensure all tests pass": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793631895669
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793637771978
+      },
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793637796734
+      }
+    ],
+    "3. R3 — Compose the catalog from a ProductGrid": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793634417407
+      }
+    ],
+    "4. R6 — Quantity controls and always-visible cart action": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793634499306
+      }
+    ],
+    "5. R8 — Live debounced header search (single shared implementation)": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793634696201
+      }
+    ],
+    "6. A1 + F8 — Move auth routes and make every redirect target `/login` (COUPLED — do together)": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793635294918
+      }
+    ],
+    "7. A7 — Per-route tab titles using the `\"%s | RevoShop\"` template": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793635579730
+      }
+    ],
+    "8. A10 — Forward `q` / `category` filters to the Flask API": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793635935398
+      }
+    ],
+    "9. Verification — build, lint, e2e, and the fix/preservation tests": [
+      {
+        "executionId": "b65fd9b8-686c-47a6-b8f4-365c9382cb1d",
+        "chatSessionId": "sess_c94cec59-f4a4-4ab3-84f2-302739ef6d6a",
+        "timestamp": 1793637767439
+      }
+    ]
+  }
+}

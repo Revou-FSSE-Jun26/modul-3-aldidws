@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
-import { LayoutDashboard, Package, Tag, ClipboardList, ShoppingCart, Store, ArrowRight, LogOut } from "lucide-react";
+import { LayoutDashboard, Package, Tag, ClipboardList, ArrowRight, LogOut } from "lucide-react";
 
 export default function ProfilePage() {
   const { status, user, logout, isAdmin: isAdminRaw } = useAuth(true);
@@ -256,7 +256,7 @@ export default function ProfilePage() {
             <section className="flex flex-col gap-3 rounded-xl border border-blue-100 bg-blue-50 p-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="text-sm font-bold text-[#17365d]">Need Help?</h2>
-                <p className="mt-1 text-sm leading-6 text-slate-600">Find the parts that fit your car's needs.</p>
+                <p className="mt-1 text-sm leading-6 text-slate-600">Find the parts that fit your car&apos;s needs.</p>
               </div>
               <Link
                 href="/products"

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
 export const dynamic = "force-static";
 
@@ -199,12 +200,12 @@ export default function AboutPage() {
               Browse our full catalog and use our vehicle fitment guide to get
               exactly what your car needs.
             </p>
-            <a
+            <Link
               href="/products"
               className="mt-1 inline-flex items-center gap-2 rounded-full bg-blue-500 px-6 py-3 text-sm font-bold text-white transition hover:bg-blue-400"
             >
               Browse Products →
-            </a>
+            </Link>
           </div>
         </div>
       </section>

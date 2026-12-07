@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { Home, LayoutGrid, LayoutDashboard, ShoppingCart, UserRound, X } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
 import { useAuth } from "@/hooks/useAuth";
@@ -12,11 +12,10 @@ type Category = Awaited<ReturnType<typeof getCategories>>[number];
 
 export default function MobileBottomNav() {
   const pathname = usePathname();
-  const router = useRouter();
   const { totalItems } = useCart();
-  const { status, logout, isAdmin: isAdminRaw } = useAuth(true);
+  const { status, isAdmin: isAdminRaw } = useAuth(true);
 
-  const [mounted, setMounted] = useState(false);
+  const [mounted] = useState(() => typeof window !== "undefined");
   const [sheetOpen, setSheetOpen] = useState(false);
   const [categories, setCategories] = useState<Category[]>([]);
   const [categoriesLoading, setCategoriesLoading] = useState(false);
@@ -25,14 +24,16 @@ export default function MobileBottomNav() {
   const sheetRef = useRef<HTMLDivElement>(null);
   const touchStartY = useRef(0);
 
-  useEffect(() => { setMounted(true); }, []);
-
   // Close sheet on route change
-  useEffect(() => { setSheetOpen(false); }, [pathname]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSheetOpen(false);
+  }, [pathname]);
 
   // Load categories lazily on first open
   useEffect(() => {
     if (!sheetOpen || categories.length > 0) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCategoriesLoading(true);
     getCategories()
       .then(setCategories)
@@ -48,11 +49,6 @@ export default function MobileBottomNav() {
 
   const isAdmin = mounted && isAdminRaw;
   const isAuthenticated = mounted && status === "authenticated";
-
-  function handleLogout() {
-    logout();
-    router.replace("/login");
-  }
 
   function isActive(href: string) {
     return href === "/" ? pathname === "/" : pathname.startsWith(href);

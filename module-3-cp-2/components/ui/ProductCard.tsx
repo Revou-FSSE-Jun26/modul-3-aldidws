@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import toast from "react-hot-toast";
 import { useCart } from "@/hooks/useCart";
 import { useAuth } from "@/hooks/useAuth";
@@ -28,9 +28,7 @@ export default function ProductCard({
   name,
   price,
   stock,
-  description,
   brand,
-  sku,
   image_url,
   is_featured,
   showCartButton = true,
@@ -41,8 +39,7 @@ export default function ProductCard({
   const { addItem } = useCart();
   const { status } = useAuth();
 
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => { setMounted(true); }, []);
+  const [mounted] = useState(() => typeof window !== "undefined");
   const isAuthenticated = mounted && status === "authenticated";
 
   const numericPrice = Number(price) || 0;

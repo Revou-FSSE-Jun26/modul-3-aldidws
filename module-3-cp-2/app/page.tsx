@@ -11,13 +11,6 @@ import { CheckCircle2 } from "lucide-react";
 import { getProducts } from "@/lib/api";
 import type { Product } from "@/lib/types";
 
-const formatPrice = (price: number | string) =>
-  new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(Number(price));
-
 export default function HomePage() {
   // TODO M1: homepage is a full Client Component; consider extracting product fetch to a Server Component wrapper once vehicle-selector state can be lifted to URL params.
   const [products, setProducts] = useState<Product[]>([]);
@@ -62,16 +55,6 @@ export default function HomePage() {
         setLoading(false);
       });
   }, []);
-
-  const categories = useMemo(
-    () => [
-      "All Products",
-      ...Array.from(
-        new Set(products.map((product) => product.category))
-      ).filter(Boolean),
-    ],
-    [products]
-  );
 
   const filteredProducts = useMemo(() => {
     const result = products.filter((product) => {

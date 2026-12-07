@@ -1,8 +1,5 @@
 import { test, expect } from '@playwright/test';
 
-const TEST_EMAIL = process.env.TEST_EMAIL || 'testuser@example.com';
-const TEST_PASSWORD = process.env.TEST_PASSWORD || 'password123';
-
 test.describe('Authentication', () => {
   test('login page is accessible', async ({ page }) => {
     await page.goto('/login');

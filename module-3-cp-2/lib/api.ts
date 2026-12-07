@@ -1,4 +1,4 @@
-import type { Order, OrderItem, Category, Product, OrderStatus, UserRole } from "./types";
+import type { Order, OrderItem, Category, Product, OrderStatus } from "./types";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://revo-otoshop.onrender.com";
