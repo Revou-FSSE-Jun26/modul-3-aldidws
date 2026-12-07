@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "crawl:bimmerworld": "python -I scripts/crawl_bimmerworld.py && python -I scripts/build_seed.py",
+    "seed:bmw": "npx tsx scripts/seed_bmw.ts"
   },
   "dependencies": {
     "cloudinary": "^2.11.0",
