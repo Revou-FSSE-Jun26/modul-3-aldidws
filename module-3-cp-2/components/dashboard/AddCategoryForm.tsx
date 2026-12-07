@@ -7,6 +7,7 @@ import { createCategory } from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
 import { Pencil } from "lucide-react";
 import DescriptionModal from "./DescriptionModal";
+import ImageUpload from "./ImageUpload";
 
 interface FormValues {
   name: string;
@@ -129,31 +130,17 @@ export default function AddCategoryForm() {
             </button>
           </div>
 
-          {/* Image URL */}
+          {/* Image Upload */}
           <div className={fld}>
-            <label htmlFor="add-cat-imageUrl" className={lbl}>
-              Image URL <span className="font-normal normal-case text-slate-400">(optional)</span>
+            <label htmlFor="add-cat-image-upload" className={lbl}>
+              Image <span className="font-normal normal-case text-slate-400">(optional)</span>
             </label>
-            <input
-              id="add-cat-imageUrl"
-              name="imageUrl"
-              type="url"
-              placeholder="https://example.com/image.jpg"
+            <ImageUpload
+              id="add-cat-image-upload"
               value={values.imageUrl}
-              onChange={handleChange}
-              className={inp}
+              onChange={(url) => setValues((p) => ({ ...p, imageUrl: url }))}
+              token={token ?? ""}
             />
-            {values.imageUrl && (
-              <div className="mt-1 overflow-hidden rounded-xl border border-slate-200 bg-white">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={values.imageUrl}
-                  alt="Category preview"
-                  className="h-32 w-full object-contain p-2"
-                  onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
-                />
-              </div>
-            )}
           </div>
         </div>
 

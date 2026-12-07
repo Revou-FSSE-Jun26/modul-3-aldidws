@@ -8,6 +8,7 @@ import { useAuth } from "@/hooks/useAuth";
 import type { Category } from "@/lib/types";
 import { Pencil } from "lucide-react";
 import DescriptionModal from "./DescriptionModal";
+import ImageUpload from "./ImageUpload";
 
 interface FormValues {
   name: string;
@@ -154,31 +155,17 @@ export default function EditCategoryForm({ category, onSubmit, onCancel }: EditC
             </button>
           </div>
 
-          {/* Image URL */}
+          {/* Image Upload */}
           <div className={fld}>
-            <label htmlFor="edit-cat-imageUrl" className={lbl}>
-              Image URL <span className="font-normal normal-case text-slate-400">(optional)</span>
+            <label htmlFor="edit-cat-image-upload" className={lbl}>
+              Image <span className="font-normal normal-case text-slate-400">(optional)</span>
             </label>
-            <input
-              id="edit-cat-imageUrl"
-              name="imageUrl"
-              type="url"
-              placeholder="https://example.com/image.jpg"
+            <ImageUpload
+              id="edit-cat-image-upload"
               value={values.imageUrl}
-              onChange={handleChange}
-              className={inp}
+              onChange={(url) => { setValues((p) => ({ ...p, imageUrl: url })); setSaved(false); }}
+              token={token ?? ""}
             />
-            {values.imageUrl && (
-              <div className="mt-1 overflow-hidden rounded-xl border border-slate-200 bg-white">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={values.imageUrl}
-                  alt="Category preview"
-                  className="h-32 w-full object-contain p-2"
-                  onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
-                />
-              </div>
-            )}
           </div>
         </div>
 

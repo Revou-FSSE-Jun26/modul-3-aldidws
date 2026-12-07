@@ -19,11 +19,11 @@ export default function ImageUpload({ value, onChange, id = "image-upload", toke
     setError(null);
 
     if (!file.type.startsWith("image/")) {
-      setError("File harus berupa gambar.");
+      setError("File must be an image.");
       return;
     }
     if (file.size > 5 * 1024 * 1024) {
-      setError("Ukuran file maksimal 5MB.");
+      setError("File size must not exceed 5MB.");
       return;
     }
 
@@ -43,11 +43,11 @@ export default function ImageUpload({ value, onChange, id = "image-upload", toke
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.error ?? "Upload gagal");
+        throw new Error(data.error ?? "Upload failed");
       }
       onChange(data.url);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Upload gagal");
+      setError(err instanceof Error ? err.message : "Upload failed");
     } finally {
       setUploading(false);
     }
@@ -80,7 +80,7 @@ export default function ImageUpload({ value, onChange, id = "image-upload", toke
         accept="image/*"
         className="sr-only"
         onChange={handleInputChange}
-        aria-label="Upload gambar produk"
+        aria-label="Upload product image"
       />
 
       {value ? (
@@ -88,7 +88,7 @@ export default function ImageUpload({ value, onChange, id = "image-upload", toke
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={value}
-            alt="Preview gambar produk"
+            alt="Product image preview"
             className="h-40 w-full object-contain p-3"
           />
           <div className="flex items-center justify-between border-t border-slate-100 px-3 py-2">
@@ -100,12 +100,12 @@ export default function ImageUpload({ value, onChange, id = "image-upload", toke
                 disabled={uploading}
                 className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-blue-600 transition hover:bg-blue-50 disabled:opacity-50"
               >
-                Ganti
+                Change
               </button>
               <button
                 type="button"
                 onClick={handleRemove}
-                aria-label="Hapus gambar"
+                aria-label="Remove image"
                 className="rounded-lg p-1.5 text-slate-400 transition hover:bg-red-50 hover:text-red-500"
               >
                 <X size={14} />
@@ -134,7 +134,7 @@ export default function ImageUpload({ value, onChange, id = "image-upload", toke
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 100 16v-4l-3 3 3 3v-4a8 8 0 01-8-8z" />
               </svg>
-              <p className="text-sm font-medium text-blue-600">Mengupload…</p>
+              <p className="text-sm font-medium text-blue-600">Uploading…</p>
             </>
           ) : (
             <>
@@ -143,13 +143,13 @@ export default function ImageUpload({ value, onChange, id = "image-upload", toke
               </div>
               <div>
                 <p className="text-sm font-medium text-slate-700">
-                  <span className="text-blue-600">Klik untuk upload</span> atau drag &amp; drop
+                  <span className="text-blue-600">Click to upload</span> or drag &amp; drop
                 </p>
-                <p className="mt-0.5 text-xs text-slate-400">PNG, JPG, WEBP — maks. 5MB</p>
+                <p className="mt-0.5 text-xs text-slate-400">PNG, JPG, WEBP — max. 5MB</p>
               </div>
               <div className="flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm ring-1 ring-slate-200">
                 <Upload size={12} />
-                Pilih File
+                Choose File
               </div>
             </>
           )}

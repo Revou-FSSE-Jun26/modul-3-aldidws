@@ -205,7 +205,7 @@ export default function AddProductForm() {
 
           {/* Image Upload */}
           <div className={fld}>
-            <label htmlFor="add-image-upload" className={lbl}>Gambar Produk <span className="font-normal normal-case text-slate-400">(optional)</span></label>
+            <label htmlFor="add-image-upload" className={lbl}>Product Image <span className="font-normal normal-case text-slate-400">(optional)</span></label>
             <ImageUpload
               id="add-image-upload"
               value={values.imageUrl}
