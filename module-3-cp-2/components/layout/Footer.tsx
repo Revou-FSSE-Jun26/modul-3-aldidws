@@ -7,11 +7,11 @@ return (
 {/* Brand */}
 <div>
 <Link href="/" className="inline-block">
-<span className="text-2xl font-black tracking-tight">
+<span className="text-2xl font-bold tracking-tight">
 REVO<span className="text-blue-400">.</span>
 </span>
-<span className="mt-0.5 block text-[10px] font-semibold tracking-[0.3em] text-slate-400">
-OTOSHOP
+<span className="mt-0.5 block text-[10px] font-semibold text-slate-400">
+Otoshop
 </span>
 </Link>
 
@@ -23,28 +23,28 @@ OTOSHOP
 
     {/* Navigation */}
     <div>
-      <h3 className="text-sm font-bold uppercase tracking-wider">
+      <h3 className="text-sm font-semibold text-slate-400">
         Quick Links
       </h3>
 
       <ul className="mt-5 space-y-3 text-sm text-slate-300">
         <li>
-          <Link href="/" className="transition hover:text-white">
+          <Link href="/" className="transition-colors hover:text-white">
             Home
           </Link>
         </li>
         <li>
-          <Link href="/products" className="transition hover:text-white">
+          <Link href="/products" className="transition-colors hover:text-white">
             Products
           </Link>
         </li>
         <li>
-          <Link href="/categories" className="transition hover:text-white">
+          <Link href="/categories" className="transition-colors hover:text-white">
             Categories
           </Link>
         </li>
         <li>
-          <Link href="/about" className="transition hover:text-white">
+          <Link href="/about" className="transition-colors hover:text-white">
             About Us
           </Link>
         </li>
@@ -53,28 +53,28 @@ OTOSHOP
 
     {/* Customer Service */}
     <div>
-      <h3 className="text-sm font-bold uppercase tracking-wider">
+      <h3 className="text-sm font-semibold text-slate-400">
         Customer Service
       </h3>
 
       <ul className="mt-5 space-y-3 text-sm text-slate-300">
         <li>
-          <Link href="/profile" className="transition hover:text-white">
+          <Link href="/profile" className="transition-colors hover:text-white">
             My Account
           </Link>
         </li>
         <li>
-          <Link href="/orders" className="transition hover:text-white">
+          <Link href="/orders" className="transition-colors hover:text-white">
             My Orders
           </Link>
         </li>
         <li>
-          <Link href="/cart" className="transition hover:text-white">
+          <Link href="/cart" className="transition-colors hover:text-white">
             Shopping Cart
           </Link>
         </li>
         <li>
-          <Link href="/login" className="transition hover:text-white">
+          <Link href="/login" className="transition-colors hover:text-white">
             Login / Register
           </Link>
         </li>
@@ -83,7 +83,7 @@ OTOSHOP
 
     {/* Store information */}
     <div>
-      <h3 className="text-sm font-bold uppercase tracking-wider">
+      <h3 className="text-sm font-semibold text-slate-400">
         Revo-Otoshop
       </h3>
 

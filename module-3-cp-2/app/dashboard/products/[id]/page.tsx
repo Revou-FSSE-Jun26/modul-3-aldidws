@@ -75,7 +75,7 @@ export default async function ProductDetailPage({ params }: PageProps<"/products
           <div className="flex flex-1 flex-col justify-between gap-4 p-5">
             <div className="space-y-3">
               {product.brand && (
-                <p className="text-xs font-semibold uppercase tracking-widest text-blue-600">{product.brand}</p>
+                <p className="text-xs font-medium text-blue-600">{product.brand}</p>
               )}
               <h1 className="text-xl font-bold tracking-tight text-slate-900">{product.name}</h1>
 

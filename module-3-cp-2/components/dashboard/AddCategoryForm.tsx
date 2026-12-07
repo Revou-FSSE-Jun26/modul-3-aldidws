@@ -27,8 +27,8 @@ function validate(values: FormValues): FormErrors {
   return errors;
 }
 
-const inp = "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15";
-const lbl = "block text-xs font-semibold uppercase tracking-wide text-slate-500";
+const inp = "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition-colors placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15";
+const lbl = "block text-xs font-medium text-slate-500";
 const fld = "flex flex-col gap-1.5";
 const errTxt = "flex items-center gap-1 text-xs text-red-500";
 
@@ -85,7 +85,7 @@ export default function AddCategoryForm() {
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
 
         <div className="flex flex-col gap-5 rounded-2xl border border-slate-100 bg-slate-50/50 p-5">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">New Category</p>
+          <p className="text-[10px] font-medium text-slate-400">New Category</p>
 
           {/* Name */}
           <div className={fld}>
@@ -118,7 +118,7 @@ export default function AddCategoryForm() {
             <button
               type="button"
               onClick={() => setDescOpen(true)}
-              className="flex w-full items-start gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-left text-sm transition hover:border-blue-400 hover:bg-blue-50/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30"
+              className="flex w-full items-start gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-left text-sm transition-colors hover:border-blue-400 hover:bg-blue-50/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30"
             >
               <span className="flex-1 leading-relaxed">
                 {values.description
@@ -153,7 +153,7 @@ export default function AddCategoryForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {submitting ? (
             <><svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden>

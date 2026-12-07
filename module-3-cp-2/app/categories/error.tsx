@@ -23,7 +23,7 @@ export default function Error({
       action={
         <button
           onClick={reset}
-          className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800"
+          className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-800"
         >
           Try again
         </button>

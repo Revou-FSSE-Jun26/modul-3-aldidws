@@ -16,7 +16,7 @@ import {
 } from "@/lib/orderForm";
 
 const FIELD_CLASS =
-  "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm placeholder:text-slate-400 outline-none transition focus:border-[#17365d] focus:bg-white focus:ring-2 focus:ring-[#17365d]/10";
+  "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm placeholder:text-slate-400 outline-none transition-colors focus:border-[#17365d] focus:bg-white focus:ring-2 focus:ring-[#17365d]/10";
 
 export default function CheckoutPage() {
   const { items, totalItems, totalPrice, clear } = useCart();
@@ -104,7 +104,7 @@ export default function CheckoutPage() {
       <div className="min-h-screen bg-slate-50 px-4 py-12 sm:px-6">
         <div className="mx-auto max-w-4xl">
           <div className="mb-8">
-            <h1 className="text-3xl font-black tracking-tight text-[#17365d]">Checkout</h1>
+            <h1 className="text-3xl font-semibold tracking-tight text-slate-900">Checkout</h1>
             <p className="mt-1.5 text-sm text-slate-500">Complete your order.</p>
           </div>
           <p className="py-10 text-center text-sm text-slate-400" aria-live="polite">
@@ -121,14 +121,14 @@ export default function CheckoutPage() {
       <div className="min-h-screen bg-slate-50 px-4 py-12 sm:px-6">
         <div className="mx-auto max-w-4xl">
           <div className="mb-8">
-            <h1 className="text-3xl font-black tracking-tight text-[#17365d]">Checkout</h1>
+            <h1 className="text-3xl font-semibold tracking-tight text-slate-900">Checkout</h1>
             <p className="mt-1.5 text-sm text-slate-500">Complete your order.</p>
           </div>
           <div className="flex flex-col items-center gap-4 rounded-2xl border border-slate-200 bg-white px-6 py-14 text-center shadow-sm">
             <p className="text-sm text-slate-500">Your cart is empty, so there is nothing to check out.</p>
             <Link
               href="/products"
-              className="mt-1 rounded-xl bg-[#17365d] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#1e4a7a] active:bg-[#122a4a]"
+              className="mt-1 rounded-xl bg-[#17365d] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#1e4a7a] active:bg-[#122a4a]"
             >
               Browse products
             </Link>
@@ -145,7 +145,7 @@ export default function CheckoutPage() {
 
         {/* Page header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-black tracking-tight text-[#17365d]">Checkout</h1>
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-900">Checkout</h1>
           <p className="mt-1.5 text-sm text-slate-500">
             Fill in your shipping details to complete the order.
           </p>
@@ -158,7 +158,7 @@ export default function CheckoutPage() {
             <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
 
               <div className="mb-1 border-b border-slate-100 pb-4">
-                <h2 className="text-base font-black tracking-tight text-[#17365d]">Shipping details</h2>
+                <h2 className="text-base font-semibold text-slate-900">Shipping details</h2>
                 <p className="mt-0.5 text-xs text-slate-400">All fields are required unless marked optional.</p>
               </div>
 
@@ -215,7 +215,7 @@ export default function CheckoutPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-1 w-full rounded-xl bg-[#17365d] py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1e4a7a] active:bg-[#122a4a] disabled:cursor-not-allowed disabled:opacity-50"
+                className="mt-1 w-full rounded-xl bg-[#17365d] py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#1e4a7a] active:bg-[#122a4a] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {submitting ? "Placing order…" : "Place order"}
               </button>
@@ -227,7 +227,7 @@ export default function CheckoutPage() {
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
 
               <div className="mb-4 border-b border-slate-100 pb-3">
-                <h2 className="text-base font-black tracking-tight text-[#17365d]">Order summary</h2>
+                <h2 className="text-base font-semibold text-slate-900">Order summary</h2>
               </div>
 
               <ul className="flex flex-col gap-3">
@@ -263,7 +263,7 @@ export default function CheckoutPage() {
 
               <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4">
                 <span className="text-sm font-semibold text-slate-500">Total</span>
-                <span className="text-lg font-black text-[#17365d]">
+                <span className="text-lg font-bold text-[#17365d]">
                   Rp {grandTotal.toLocaleString("id-ID")}
                 </span>
               </div>
@@ -273,7 +273,7 @@ export default function CheckoutPage() {
               Changed your mind?{" "}
               <Link
                 href="/cart"
-                className="font-semibold text-[#17365d] transition hover:underline"
+                className="font-medium text-[#17365d] transition-colors hover:underline"
               >
                 Back to cart
               </Link>

@@ -55,10 +55,10 @@ export default async function CategoriesDetailPage({
 
       {/* Category header */}
       <div className="flex flex-col gap-1">
-        <p className="text-xs font-bold uppercase tracking-widest text-sky-600">
+        <p className="text-xs font-medium text-sky-600">
           Category
         </p>
-        <h1 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
           {category.name}
         </h1>
         {category.description && (

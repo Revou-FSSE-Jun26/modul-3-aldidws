@@ -71,10 +71,10 @@ export default function HeroSlider({ productCount }: HeroSliderProps) {
 
         {/* Text content */}
         <div className="absolute inset-0 flex flex-col justify-center px-6 sm:px-10">
-          <span className="text-xl font-black tracking-tight text-white">
+          <span className="text-xl font-bold tracking-tight text-white">
               REVO <span className="text-amber-400">OTOSHOP</span>
             </span>
-          <h1 className="mt-1 text-2xl font-black text-white sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">
             All Products
           </h1>
           <p className="mt-1 text-sm text-slate-300">

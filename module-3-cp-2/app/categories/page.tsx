@@ -16,10 +16,10 @@ export default async function CategoriesPage() {
 
       {/* Page header */}
       <div className="flex flex-col gap-1">
-        <p className="text-xs font-bold uppercase tracking-widest text-blue-600">
+        <p className="text-xs font-medium text-blue-600">
           Browse
         </p>
-        <h1 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
           All Categories
         </h1>
         <p className="text-sm text-slate-500">
@@ -38,7 +38,7 @@ export default async function CategoriesPage() {
               aria-label={`View products in ${category.name}`}
               className="group rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
-              <div className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md">
+              <div className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-colors hover:border-blue-200">
 
                 {/* Image */}
                 <div className="relative aspect-square w-full overflow-hidden bg-slate-50">

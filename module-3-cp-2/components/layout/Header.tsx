@@ -16,6 +16,7 @@ import {
   ShoppingCart,
   UserRound,
   ChevronDown,
+  LogOut,
 } from "lucide-react";
 
 import { getCategories } from "@/lib/api";
@@ -191,11 +192,11 @@ export default function Header() {
 
           {/* Brand */}
           <Link href="/" aria-label="Revo Otoshop Home" className="shrink-0">
-            <span className="block text-2xl font-black tracking-tight">
+            <span className="block text-2xl font-bold tracking-tight">
               REVO<span className="text-blue-500">.</span>
             </span>
-            <span className="mt-0.5 block text-[10px] font-semibold tracking-[0.3em] text-slate-400">
-              OTOSHOP
+            <span className="mt-0.5 block text-[10px] font-semibold text-slate-400">
+              Otoshop
             </span>
           </Link>
 
@@ -210,7 +211,7 @@ export default function Header() {
               aria-expanded={categoriesOpen}
               aria-haspopup="true"
               aria-controls="header-category-menu"
-              className="flex items-center gap-2 rounded-lg bg-blue-700 px-3 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 sm:px-4"
+              className="flex items-center gap-2 rounded-lg bg-blue-700 px-3 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-800 sm:px-4"
             >
               Categories
               <ChevronDown
@@ -224,7 +225,7 @@ export default function Header() {
           <form
             onSubmit={handleSearch}
             role="search"
-            className="flex min-w-0 flex-1 items-center overflow-hidden rounded-lg border border-slate-300 bg-slate-50 transition focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-100"
+            className="flex min-w-0 flex-1 items-center overflow-hidden rounded-lg border border-slate-300 bg-slate-50 transition-colors focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-100"
           >
             <input
               type="search"
@@ -233,14 +234,14 @@ export default function Header() {
                 userTypedRef.current = true;
                 setSearchQuery(e.target.value);
               }}
-              placeholder="Search products, brands, or categories..."
+              placeholder="Search"
               aria-label="Search products"
               className="min-w-0 flex-1 bg-transparent px-3 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-400 sm:px-4"
             />
             <button
               type="submit"
               aria-label="Search"
-              className="flex shrink-0 self-stretch items-center justify-center w-11 bg-amber-400 text-slate-900 transition hover:bg-amber-500 sm:w-12"
+              className="flex w-11 shrink-0 self-stretch items-center justify-center bg-amber-400 text-slate-900 transition-colors hover:bg-amber-500 sm:w-12"
             >
               <Search size={19} />
             </button>
@@ -282,26 +283,26 @@ export default function Header() {
                 <Link
                   href="/profile"
                   aria-label="My account"
-                  className="flex items-center gap-2 text-sm font-medium text-slate-700 transition hover:text-blue-700"
+                  className="flex items-center gap-2 text-sm font-medium text-slate-700 transition-colors hover:text-blue-700"
                 >
                   <UserRound size={19} />
                   <span className="max-w-24 truncate">
                     {user?.name || user?.email || "My Account"}
                   </span>
                 </Link>
-                {/* #3 — logout now redirects */}
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-100 hover:text-red-700 active:bg-red-200"
+                  aria-label="Log out"
+                  className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-red-50 hover:text-red-500"
                 >
-                  Logout
+                  <LogOut size={16} aria-hidden />
                 </button>
               </div>
             ) : (
               <Link
                 href="/login"
-                className="flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-slate-700 transition hover:text-blue-700"
+                className="flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-slate-700 transition-colors hover:text-blue-700"
               >
                 <UserRound size={19} />
                 <span>Login / Register</span>
@@ -314,13 +315,13 @@ export default function Header() {
             <Link
               href="/cart"
               aria-label={`Shopping cart, ${cartCount} item${cartCount !== 1 ? "s" : ""}`}
-              className="relative hidden sm:flex shrink-0 items-center justify-center rounded-lg border border-slate-200 p-3 text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+              className="relative hidden shrink-0 items-center justify-center rounded-lg border border-slate-200 p-3 text-slate-700 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 sm:flex"
             >
               <ShoppingCart size={21} />
               {cartCount > 0 && (
                 <span
                   aria-hidden="true"
-                  className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-xs font-bold text-white"
+                  className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-700 px-1 text-xs font-semibold text-white"
                 >
                   {cartCount}
                 </span>
@@ -358,9 +359,9 @@ export default function Header() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-100 hover:text-red-700 active:bg-red-200"
+                className="text-sm font-medium text-slate-500 transition-colors hover:text-slate-900"
               >
-                Logout
+                Sign out
               </button>
             </>
           ) : (
@@ -399,7 +400,7 @@ export default function Header() {
                     key={category.id}
                     href={getCategoryHref(category.name)}
                     role="menuitem"
-                    className="flex items-center rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
+                    className="flex items-center rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
                   >
                     {category.name}
                   </Link>
@@ -411,7 +412,7 @@ export default function Header() {
             <div className="mt-4 border-t border-slate-100 pt-4">
               <Link
                 href="/categories"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 transition hover:text-blue-800"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 transition-colors hover:text-blue-800"
               >
                 View all categories →
               </Link>

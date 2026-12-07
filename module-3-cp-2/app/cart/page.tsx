@@ -47,7 +47,7 @@ export default function CartPage() {
         {/* Page header */}
         <div className="mb-8 flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-black tracking-tight text-[#17365d]">Cart</h1>
+            <h1 className="text-3xl font-semibold tracking-tight text-slate-900">Cart</h1>
             <p className="mt-1.5 text-sm text-slate-500">
               Review your selected items before checkout.
             </p>
@@ -56,7 +56,7 @@ export default function CartPage() {
             <button
               type="button"
               onClick={handleClear}
-              className="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-100 hover:text-red-700 active:bg-red-200"
+              className="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:bg-red-100 hover:text-red-700 active:bg-red-200"
             >
               Clear cart
             </button>
@@ -70,7 +70,7 @@ export default function CartPage() {
             <p className="text-sm text-slate-500">Your cart is empty.</p>
             <Link
               href="/products"
-              className="mt-1 rounded-xl bg-[#17365d] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#1e4a7a] active:bg-[#122a4a]"
+              className="mt-1 rounded-xl bg-[#17365d] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#1e4a7a] active:bg-[#122a4a]"
             >
               Browse products
             </Link>
@@ -84,7 +84,7 @@ export default function CartPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-slate-100 bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    <tr className="border-b border-slate-100 bg-slate-50 text-left text-xs font-medium text-slate-500">
                       <th className="px-5 py-3">Product</th>
                       <th className="px-5 py-3">Price</th>
                       <th className="px-5 py-3">Qty</th>
@@ -94,7 +94,7 @@ export default function CartPage() {
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {items.map((item) => (
-                      <tr key={item.id} className="transition hover:bg-slate-50">
+                      <tr key={item.id} className="transition-colors hover:bg-slate-50">
                         <td className="px-5 py-4 font-semibold text-slate-800">{item.name}</td>
                         <td className="px-5 py-4 text-slate-500">
                           Rp {item.price.toLocaleString("id-ID")}
@@ -105,7 +105,7 @@ export default function CartPage() {
                               type="button"
                               onClick={() => updateQuantity(item.id, item.quantity - 1)}
                               aria-label={`Reduce quantity of ${item.name}`}
-                              className="px-3 py-1.5 text-base font-medium text-slate-600 transition hover:bg-slate-100 hover:text-[#17365d]"
+                              className="px-3 py-1.5 text-base font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-[#17365d]"
                             >
                               &minus;
                             </button>
@@ -117,7 +117,7 @@ export default function CartPage() {
                               onClick={() => updateQuantity(item.id, item.quantity + 1)}
                               disabled={item.stock != null && item.quantity >= item.stock}
                               aria-label={`Increase quantity of ${item.name}`}
-                              className="px-3 py-1.5 text-base font-medium text-slate-600 transition hover:bg-slate-100 hover:text-[#17365d] disabled:cursor-not-allowed disabled:opacity-40"
+                              className="px-3 py-1.5 text-base font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-[#17365d] disabled:cursor-not-allowed disabled:opacity-40"
                             >
                               +
                             </button>
@@ -131,7 +131,7 @@ export default function CartPage() {
                             type="button"
                             onClick={() => handleRemove(item.id)}
                             aria-label={`Remove ${item.name} from cart`}
-                            className="rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-600 transition hover:bg-red-100 hover:text-red-700 active:bg-red-200"
+                            className="rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-medium text-red-600 transition-colors hover:bg-red-100 hover:text-red-700 active:bg-red-200"
                           >
                             Remove
                           </button>
@@ -150,8 +150,8 @@ export default function CartPage() {
                   {totalItems} item{totalItems === 1 ? "" : "s"}
                 </span>
                 <div className="text-right">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Total</p>
-                  <p className="text-xl font-black text-[#17365d]">
+                  <p className="text-xs font-medium text-slate-400">Total</p>
+                  <p className="text-xl font-bold text-[#17365d]">
                     Rp {totalPrice.toLocaleString("id-ID")}
                   </p>
                 </div>
@@ -162,7 +162,7 @@ export default function CartPage() {
             <button
               type="button"
               onClick={handleCheckout}
-              className="mt-1 w-full rounded-xl bg-[#17365d] py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1e4a7a] active:bg-[#122a4a] disabled:cursor-not-allowed disabled:opacity-50"
+              className="mt-1 w-full rounded-xl bg-[#17365d] py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#1e4a7a] active:bg-[#122a4a] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Proceed to checkout
             </button>
@@ -171,7 +171,7 @@ export default function CartPage() {
               Want to keep shopping?{" "}
               <Link
                 href="/products"
-                className="font-semibold text-[#17365d] transition hover:underline"
+                className="font-medium text-[#17365d] transition-colors hover:underline"
               >
                 Browse products
               </Link>

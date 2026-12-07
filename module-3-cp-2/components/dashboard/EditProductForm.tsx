@@ -121,7 +121,7 @@ function DescriptionModal({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
           >
             <X size={18} />
           </button>
@@ -133,7 +133,7 @@ function DescriptionModal({
           onChange={(e) => setText(e.target.value)}
           rows={12}
           placeholder="Write a detailed product description…"
-          className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/20"
+          className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition-colors focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/20"
         />
 
         <div className="flex items-center justify-between gap-3">
@@ -142,14 +142,14 @@ function DescriptionModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+              className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={() => { onSave(text); onClose(); }}
-              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
+              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
             >
               Save Description
             </button>
@@ -267,9 +267,9 @@ export default function EditProductForm({ product, onSubmit, onCancel }: EditPro
   }
 
   // Shared styles
-  const input = "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15";
-  const select = "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 disabled:cursor-not-allowed disabled:opacity-40";
-  const label = "block text-xs font-semibold uppercase tracking-wide text-slate-500";
+  const input = "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition-colors placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15";
+  const select = "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 disabled:cursor-not-allowed disabled:opacity-40";
+  const label = "block text-xs font-medium text-slate-500";
   const field = "flex flex-col gap-1.5";
   const errText = "flex items-center gap-1 text-xs text-red-500";
 
@@ -288,7 +288,7 @@ export default function EditProductForm({ product, onSubmit, onCancel }: EditPro
 
         {/* ── Basic Info ── */}
         <div className="flex flex-col gap-5 rounded-2xl border border-slate-100 bg-slate-50/50 p-5">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Basic Information</p>
+          <p className="text-[10px] font-medium text-slate-400">Basic Information</p>
 
           {/* Name */}
           <div className={field}>
@@ -331,13 +331,13 @@ export default function EditProductForm({ product, onSubmit, onCancel }: EditPro
                 <div role="listbox" className="absolute left-0 right-0 top-full z-30 mt-1 max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg">
                   <button type="button" role="option" aria-selected={!values.category}
                     onClick={() => { setValues((p) => ({ ...p, category: "" })); setSaved(false); setCategoryOpen(false); }}
-                    className="block w-full px-3.5 py-2.5 text-left text-sm text-slate-400 transition hover:bg-slate-50">
+                    className="block w-full px-3.5 py-2.5 text-left text-sm text-slate-400 transition-colors hover:bg-slate-50">
                     No category
                   </button>
                   {categories.map((cat) => (
                     <button key={cat} type="button" role="option" aria-selected={values.category === cat}
                       onClick={() => { setValues((p) => ({ ...p, category: cat })); setSaved(false); setCategoryOpen(false); }}
-                      className={`block w-full border-t border-slate-100 px-3.5 py-2.5 text-left text-sm transition hover:bg-blue-50 hover:text-blue-700 ${values.category === cat ? "bg-blue-50 font-semibold text-blue-700" : "text-slate-700"}`}>
+                      className={`block w-full border-t border-slate-100 px-3.5 py-2.5 text-left text-sm transition-colors hover:bg-blue-50 hover:text-blue-700 ${values.category === cat ? "bg-blue-50 font-medium text-blue-700" : "text-slate-700"}`}>
                       {cat}
                     </button>
                   ))}
@@ -373,7 +373,7 @@ export default function EditProductForm({ product, onSubmit, onCancel }: EditPro
           <div className={field}>
             <label className={label}>Description <span className="font-normal normal-case text-slate-400">(optional)</span></label>
             <button type="button" onClick={() => setDescModalOpen(true)}
-              className="flex w-full items-start gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-left text-sm transition hover:border-blue-400 hover:bg-blue-50/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30"
+              className="flex w-full items-start gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-left text-sm transition-colors hover:border-blue-400 hover:bg-blue-50/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30"
             >
               <span className="flex-1 text-sm leading-relaxed">
                 {values.description
@@ -401,7 +401,7 @@ export default function EditProductForm({ product, onSubmit, onCancel }: EditPro
         <div className="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-slate-50/50 p-5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Vehicle Fitment</p>
+              <p className="text-[10px] font-medium text-slate-400">Vehicle Fitment</p>
               <p className="mt-0.5 text-xs text-slate-500">Only Brand is required. Leave others empty for general accessories.</p>
             </div>
             {fitments.length > 0 && (
@@ -442,7 +442,7 @@ export default function EditProductForm({ product, onSubmit, onCancel }: EditPro
           )}
 
           <button type="button" onClick={handleAddFitment}
-            className="flex w-fit items-center gap-2 rounded-xl bg-slate-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-900">
+            className="flex w-fit items-center gap-2 rounded-xl bg-slate-800 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-900">
             <Plus size={15} />
             Add Fitment
           </button>
@@ -458,7 +458,7 @@ export default function EditProductForm({ product, onSubmit, onCancel }: EditPro
                   </div>
                   <button type="button" onClick={() => setFitments((p) => p.filter((_, j) => j !== i))}
                     aria-label={`Remove ${fitmentLabel(f)}`}
-                    className="rounded-lg px-2 py-1 text-xs font-medium text-slate-400 transition hover:bg-red-50 hover:text-red-600">
+                    className="rounded-lg px-2 py-1 text-xs font-medium text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600">
                     Remove
                   </button>
                 </li>
@@ -482,7 +482,7 @@ export default function EditProductForm({ product, onSubmit, onCancel }: EditPro
         {/* Actions */}
         <div className="flex gap-3">
           <button type="submit" disabled={submitting}
-            className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">
+            className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">
             {submitting ? (
               <><svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden>
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
@@ -492,7 +492,7 @@ export default function EditProductForm({ product, onSubmit, onCancel }: EditPro
           </button>
           {onCancel && (
             <button type="button" onClick={onCancel}
-              className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
+              className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50">
               Cancel
             </button>
           )}

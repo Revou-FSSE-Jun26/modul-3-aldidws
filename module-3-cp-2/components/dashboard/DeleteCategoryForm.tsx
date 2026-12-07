@@ -77,7 +77,7 @@ export default function DeleteCategoryForm({
 
       {/* Card */}
       <div className="mt-2 rounded-xl border border-red-300/60 bg-background p-5 shadow-sm dark:border-red-800/50">
-        <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-foreground/40">
+        <h3 className="mb-4 text-xs font-medium text-foreground/40">
           Danger Zone
         </h3>
 
@@ -104,7 +104,7 @@ export default function DeleteCategoryForm({
                 type="button"
                 onClick={handleConfirmDelete}
                 disabled={deleting}
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-red-600 px-6 py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {deleting ? (
                   <>
@@ -121,7 +121,7 @@ export default function DeleteCategoryForm({
               <button
                 type="button"
                 onClick={handleCancel}
-                className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold transition hover:bg-foreground/5 dark:border-slate-600"
+                className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-medium transition-colors hover:bg-foreground/5 dark:border-slate-600"
               >
                 Cancel
               </button>
@@ -140,7 +140,7 @@ export default function DeleteCategoryForm({
             <button
               type="button"
               onClick={handleRequestDelete}
-              className="flex w-full items-center justify-center rounded-xl border border-red-400/60 px-6 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-500/10 dark:border-red-700 dark:text-red-500"
+              className="flex w-full items-center justify-center rounded-xl border border-red-400/60 px-6 py-3 text-sm font-medium text-red-600 transition-colors hover:bg-red-500/10 dark:border-red-700 dark:text-red-500"
             >
               Delete Category
             </button>

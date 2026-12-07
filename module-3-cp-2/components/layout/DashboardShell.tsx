@@ -8,8 +8,8 @@ import {
   Package,
   Tag,
   ClipboardList,
-  Store,
   LogOut,
+  ShoppingBag,
   UserRound,
 } from "lucide-react";
 
@@ -21,8 +21,8 @@ const NAV_ITEMS = [
 ] as const;
 
 export default function DashboardShell({ children }: { children: React.ReactNode }) {
-  const pathname  = usePathname();
-  const router    = useRouter();
+  const pathname = usePathname();
+  const router   = useRouter();
   const { user, logout } = useAuth();
 
   const initial = user?.name?.trim().charAt(0).toUpperCase() ?? "A";
@@ -36,73 +36,85 @@ export default function DashboardShell({ children }: { children: React.ReactNode
     return exact ? pathname === href : pathname.startsWith(href);
   }
 
+  const currentLabel = NAV_ITEMS.find(({ href, exact }) => isActive(href, exact))?.label ?? "Dashboard";
+
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex min-h-screen bg-slate-100">
 
       {/* ── Desktop sidebar ───────────────────────────────────── */}
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col overflow-y-auto border-r border-slate-200 bg-white lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-56 shrink-0 flex-col overflow-y-auto bg-slate-800 lg:flex">
+
         {/* Brand */}
-        <div className="flex items-center gap-2 border-b border-slate-100 px-5 py-5">
-          <Link href="/dashboard" aria-label="Dashboard home" className="shrink-0">
-            <span className="block text-2xl font-black tracking-tight">
-              REVO<span className="text-blue-500">.</span>
+        <div className="border-b border-slate-700 px-5 py-5">
+          <Link href="/dashboard" aria-label="Dashboard home">
+            <span className="block text-xl font-bold tracking-tight text-white">
+              REVO<span className="text-amber-400">.</span>
             </span>
-            <span className="mt-0.5 block text-[10px] font-semibold tracking-[0.3em] text-slate-400">
-              OTOSHOP
+            <span className="mt-0.5 block text-[9px] font-semibold text-slate-400">
+              Otoshop
             </span>
           </Link>
         </div>
 
         {/* Nav */}
-        <nav className="flex flex-1 flex-col gap-1 px-3 py-4" aria-label="Dashboard navigation">
-          {NAV_ITEMS.map(({ href, label, icon: Icon, exact }) => {
-            const active = isActive(href, exact);
-            return (
-              <Link
-                key={href}
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                  active ? "bg-blue-50 text-blue-700" : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                }`}
-              >
-                <Icon size={17} className={active ? "text-blue-600" : "text-slate-400"} aria-hidden />
-                {label}
-              </Link>
-            );
-          })}
+        <nav className="flex flex-1 flex-col px-3 py-4" aria-label="Dashboard navigation">
+          <div className="flex flex-col gap-0.5">
+            {NAV_ITEMS.map(({ href, label, icon: Icon, exact }) => {
+              const active = isActive(href, exact);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors ${
+                    active
+                      ? "bg-amber-400 font-semibold text-slate-900"
+                      : "font-medium text-slate-300 hover:bg-slate-700 hover:text-white"
+                  }`}
+                >
+                  <Icon
+                    size={16}
+                    className={active ? "text-slate-900" : "text-slate-400"}
+                    strokeWidth={1.75}
+                    aria-hidden
+                  />
+                  {label}
+                </Link>
+              );
+            })}
+          </div>
 
-          <div className="my-2 border-t border-slate-100" />
+          <div className="my-3 border-t border-slate-700" />
 
           <Link
             href="/"
-            className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-700 hover:text-white"
           >
-            <Store size={17} className="text-slate-400" aria-hidden />
-            View Store
+            <ShoppingBag size={16} className="text-slate-500" strokeWidth={1.75} aria-hidden />
+            View store
           </Link>
         </nav>
 
         {/* User footer */}
-        <div className="border-t border-slate-100 px-3 py-4">
+        <div className="border-t border-slate-700 px-3 py-3">
           {user && (
-            <div className="flex items-center gap-3 rounded-lg px-2 py-2">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#17365d] text-xs font-bold text-white">
+            <div className="flex items-center gap-2.5 rounded-lg px-2 py-2">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-400 text-[11px] font-bold text-slate-900">
                 {initial}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-semibold text-slate-800">
+                <p className="truncate text-xs font-semibold text-slate-200">
                   {user.name || user.email}
                 </p>
-                <span className="text-[10px] font-semibold uppercase tracking-wide text-blue-600">Admin</span>
+                <span className="text-[10px] font-medium text-slate-400">Admin</span>
               </div>
               <button
                 type="button"
                 onClick={handleLogout}
-                aria-label="Logout"
-                className="rounded-md p-1.5 text-slate-400 transition hover:bg-red-50 hover:text-red-600"
+                aria-label="Log out"
+                className="rounded-md p-1.5 text-slate-500 transition-colors hover:bg-slate-700 hover:text-red-400"
               >
-                <LogOut size={15} aria-hidden />
+                <LogOut size={14} aria-hidden />
               </button>
             </div>
           )}
@@ -110,25 +122,22 @@ export default function DashboardShell({ children }: { children: React.ReactNode
       </aside>
 
       {/* ── Mobile / tablet top bar ───────────────────────────── */}
-      <div className="fixed inset-x-0 top-0 z-40 flex h-14 items-center gap-3 border-b border-slate-200 bg-white px-4 lg:hidden">
-        {/* Brand */}
+      <div className="fixed inset-x-0 top-0 z-40 flex h-13 items-center gap-3 bg-slate-800 px-4 lg:hidden">
         <Link href="/dashboard" aria-label="Dashboard home" className="shrink-0">
-          <span className="block text-xl font-black leading-none tracking-tight">
-            REVO<span className="text-blue-500">.</span>
+          <span className="block text-lg font-bold leading-none tracking-tight text-white">
+            REVO<span className="text-amber-400">.</span>
           </span>
-          <span className="block text-[9px] font-semibold tracking-[0.3em] text-slate-400">
-            OTOSHOP
+          <span className="block text-[8px] font-semibold text-slate-500">
+            Otoshop
           </span>
         </Link>
 
-        {/* Current page label */}
-        <span className="flex-1 truncate text-sm font-semibold text-slate-700">
-          {NAV_ITEMS.find(({ href, exact }) => isActive(href, exact))?.label ?? "Dashboard"}
+        <span className="flex-1 truncate text-sm font-semibold text-slate-300">
+          {currentLabel}
         </span>
 
-        {/* User avatar */}
         {user && (
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#17365d] text-xs font-bold text-white">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-400 text-[11px] font-bold text-slate-900">
             {initial}
           </div>
         )}
@@ -137,7 +146,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
       {/* ── Mobile bottom nav ─────────────────────────────────── */}
       <nav
         aria-label="Dashboard bottom navigation"
-        className="fixed bottom-0 inset-x-0 z-40 flex h-16 items-center justify-around border-t border-slate-200 bg-white px-2 lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 flex h-14 items-center justify-around bg-slate-800 px-2 lg:hidden"
       >
         {NAV_ITEMS.map(({ href, label, icon: Icon, exact }) => {
           const active = isActive(href, exact);
@@ -146,34 +155,32 @@ export default function DashboardShell({ children }: { children: React.ReactNode
               key={href}
               href={href}
               aria-current={active ? "page" : undefined}
-              className={`flex flex-col items-center gap-0.5 text-[10px] font-medium transition-colors ${
-                active ? "text-blue-700" : "text-slate-500"
+              className={`flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-medium transition-colors ${
+                active ? "text-amber-400" : "text-slate-400 hover:text-slate-200"
               }`}
             >
-              <Icon size={22} />
+              <Icon size={20} strokeWidth={1.75} aria-hidden />
               <span>{label}</span>
             </Link>
           );
         })}
 
-        {/* Profile */}
         <Link
           href="/profile"
           aria-current={isActive("/profile", false) ? "page" : undefined}
-          className={`flex flex-col items-center gap-0.5 text-[10px] font-medium transition-colors ${
-            isActive("/profile", false) ? "text-blue-700" : "text-slate-500"
+          className={`flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-medium transition-colors ${
+            isActive("/profile", false) ? "text-amber-400" : "text-slate-400 hover:text-slate-200"
           }`}
         >
-          <UserRound size={22} />
+          <UserRound size={20} strokeWidth={1.75} aria-hidden />
           <span>Profile</span>
         </Link>
       </nav>
 
       {/* ── Main content ──────────────────────────────────────── */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Spacer for mobile top bar */}
-        <div className="h-14 lg:hidden" aria-hidden />
-        <main className="flex-1 px-4 py-6 pb-20 sm:px-6 lg:pb-8 lg:py-8">
+        <div className="h-13 lg:hidden" aria-hidden />
+        <main className="flex-1 px-4 py-6 pb-20 sm:px-6 lg:py-8 lg:pb-8">
           {children}
         </main>
       </div>

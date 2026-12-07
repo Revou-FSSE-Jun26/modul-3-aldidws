@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ShoppingCart, Check } from "lucide-react";
 import toast from "react-hot-toast";
 import { useCart } from "@/hooks/useCart";
 
@@ -40,24 +41,24 @@ window.setTimeout(() => setAdded(false), 1500);
 return (
 <div className="flex flex-col gap-4">
 <div>
-<label className="mb-2 block text-sm font-medium">
+<label className="mb-2 block text-sm font-medium text-slate-700">
 Quantity
 </label>
 
-    <div className="flex h-11 w-fit items-center overflow-hidden rounded-lg border border-slate-300 bg-white dark:border-slate-700">
+    <div className="flex h-11 w-fit items-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
       <button
         type="button"
         onClick={() => setQuantity((q) => Math.max(1, q - 1))}
         disabled={isOutOfStock || quantity <= 1}
         aria-label="Decrease quantity"
-        className="h-full w-11 text-lg bg-white text-slate-800 hover:bg-slate-100 disabled:opacity-30"
+        className="flex h-full w-11 items-center justify-center text-base font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-40"
       >
         −
       </button>
 
       <span
         aria-live="polite"
-        className="min-w-12 bg-white text-center text-sm font-semibold text-slate-800"
+        className="min-w-10 bg-slate-50 text-center text-sm font-medium text-slate-900"
       >
         {quantity}
       </span>
@@ -67,7 +68,7 @@ Quantity
         onClick={() => setQuantity((q) => Math.min(stock, q + 1))}
         disabled={isOutOfStock || quantity >= stock}
         aria-label="Increase quantity"
-        className="h-full w-11 text-lg bg-white text-slate-800 hover:bg-slate-100 disabled:opacity-30"
+        className="flex h-full w-11 items-center justify-center text-base font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-40"
       >
         +
       </button>
@@ -78,19 +79,27 @@ Quantity
     type="button"
     onClick={handleAddToCart}
     disabled={isOutOfStock}
-    className={`flex min-h-12 w-full items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition ${
+    className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${
       isOutOfStock
-        ? "cursor-not-allowed bg-slate-200 text-slate-400"
+        ? "cursor-not-allowed bg-slate-100 text-slate-400"
         : added
           ? "bg-emerald-600 text-white"
-          : "bg-blue-700 text-white hover:bg-blue-800"
+          : "bg-[#17365d] text-white hover:bg-[#1e4a7a] active:bg-[#122a4a]"
     }`}
   >
     {isOutOfStock
-      ? "Out of Stock"
-      : added
-        ? "Added to Cart ✓"
-        : "🛒 Add to Cart"}
+      ? "Out of stock"
+      : added ? (
+        <>
+          <Check size={15} aria-hidden />
+          Added to cart
+        </>
+      ) : (
+        <>
+          <ShoppingCart size={15} aria-hidden />
+          Add to cart
+        </>
+      )}
   </button>
 </div>
 

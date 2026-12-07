@@ -37,9 +37,9 @@ function fitmentLabel(f: ProductFitmentInput) {
 }
 
 // Shared styles
-const inp = "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15";
-const sel = "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 disabled:cursor-not-allowed disabled:opacity-40";
-const lbl = "block text-xs font-semibold uppercase tracking-wide text-slate-500";
+const inp = "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition-colors placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15";
+const sel = "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 disabled:cursor-not-allowed disabled:opacity-40";
+const lbl = "block text-xs font-medium text-slate-500";
 const fld = "flex flex-col gap-1.5";
 const err = "flex items-center gap-1 text-xs text-red-500";
 
@@ -132,7 +132,7 @@ export default function AddProductForm() {
 
         {/* Basic Info */}
         <div className="flex flex-col gap-5 rounded-2xl border border-slate-100 bg-slate-50/50 p-5">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Basic Information</p>
+          <p className="text-[10px] font-medium text-slate-400">Basic Information</p>
 
           <div className={fld}>
             <label htmlFor="add-name" className={lbl}>Product Name <span className="text-red-400">*</span></label>
@@ -162,10 +162,10 @@ export default function AddProductForm() {
               </button>
               {categoryOpen && (
                 <div role="listbox" className="absolute left-0 right-0 top-full z-30 mt-1 max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg">
-                  <button type="button" role="option" aria-selected={!values.category} onClick={() => { setValues((p) => ({ ...p, category: "" })); setCategoryOpen(false); }} className="block w-full px-3.5 py-2.5 text-left text-sm text-slate-400 transition hover:bg-slate-50">No category</button>
+                  <button type="button" role="option" aria-selected={!values.category} onClick={() => { setValues((p) => ({ ...p, category: "" })); setCategoryOpen(false); }} className="block w-full px-3.5 py-2.5 text-left text-sm text-slate-400 transition-colors hover:bg-slate-50">No category</button>
                   {categories.map((cat) => (
                     <button key={cat} type="button" role="option" aria-selected={values.category === cat} onClick={() => { setValues((p) => ({ ...p, category: cat })); setCategoryOpen(false); }}
-                      className={`block w-full border-t border-slate-100 px-3.5 py-2.5 text-left text-sm transition hover:bg-blue-50 hover:text-blue-700 ${values.category === cat ? "bg-blue-50 font-semibold text-blue-700" : "text-slate-700"}`}>
+                      className={`block w-full border-t border-slate-100 px-3.5 py-2.5 text-left text-sm transition-colors hover:bg-blue-50 hover:text-blue-700 ${values.category === cat ? "bg-blue-50 font-medium text-blue-700" : "text-slate-700"}`}>
                       {cat}
                     </button>
                   ))}
@@ -195,7 +195,7 @@ export default function AddProductForm() {
           <div className={fld}>
             <label className={lbl}>Description <span className="font-normal normal-case text-slate-400">(optional)</span></label>
             <button type="button" onClick={() => setDescOpen(true)}
-              className="flex w-full items-start gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-left text-sm transition hover:border-blue-400 hover:bg-blue-50/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30">
+              className="flex w-full items-start gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-left text-sm transition-colors hover:border-blue-400 hover:bg-blue-50/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30">
               <span className="flex-1 leading-relaxed">
                 {values.description ? <span className="line-clamp-2 text-slate-700">{values.description}</span> : <span className="text-slate-400">Click to write a product description…</span>}
               </span>
@@ -219,7 +219,7 @@ export default function AddProductForm() {
         <div className="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-slate-50/50 p-5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Vehicle Fitment</p>
+              <p className="text-[10px] font-medium text-slate-400">Vehicle Fitment</p>
               <p className="mt-0.5 text-xs text-slate-500">Only Brand is required. Leave others empty for general accessories.</p>
             </div>
             {fitments.length > 0 && <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-bold text-blue-700">{fitments.length} added</span>}
@@ -244,7 +244,7 @@ export default function AddProductForm() {
 
           {fitmentError && <p className={err} role="alert"><span aria-hidden>⚠</span>{fitmentError}</p>}
 
-          <button type="button" onClick={handleAddFitment} className="flex w-fit items-center gap-2 rounded-xl bg-slate-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-900">
+          <button type="button" onClick={handleAddFitment} className="flex w-fit items-center gap-2 rounded-xl bg-slate-800 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-900">
             <Plus size={15} />Add Fitment
           </button>
 
@@ -253,7 +253,7 @@ export default function AddProductForm() {
               {fitments.map((f, i) => (
                 <li key={i} className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-2.5">
                   <div className="flex items-center gap-2.5"><Car size={14} className="shrink-0 text-slate-400" /><span className="text-sm text-slate-700">{fitmentLabel(f)}</span></div>
-                  <button type="button" onClick={() => handleRemoveFitment(i)} aria-label={`Remove ${fitmentLabel(f)}`} className="rounded-lg px-2 py-1 text-xs font-medium text-slate-400 transition hover:bg-red-50 hover:text-red-600">Remove</button>
+                  <button type="button" onClick={() => handleRemoveFitment(i)} aria-label={`Remove ${fitmentLabel(f)}`} className="rounded-lg px-2 py-1 text-xs font-medium text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600">Remove</button>
                 </li>
               ))}
             </ul>
@@ -262,7 +262,7 @@ export default function AddProductForm() {
 
         {submitError && <div className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600" role="alert"><span aria-hidden>⚠</span>{submitError}</div>}
 
-        <button type="submit" disabled={submitting} className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">
+        <button type="submit" disabled={submitting} className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">
           {submitting ? <><svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 100 16v-4l-3 3 3 3v-4a8 8 0 01-8-8z" /></svg>Saving…</> : "Save Product"}
         </button>
       </form>

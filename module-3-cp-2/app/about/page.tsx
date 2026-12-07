@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Search, ShieldCheck, Truck, Wrench } from "lucide-react";
 
 export const dynamic = "force-static";
 
@@ -18,25 +19,25 @@ const STATS = [
 
 const VALUES = [
   {
-    icon: "🔩",
+    icon: Wrench,
     title: "Genuine Quality",
     description:
       "Every part in our catalog is sourced from trusted manufacturers and meets OEM specifications.",
   },
   {
-    icon: "🚀",
+    icon: Truck,
     title: "Fast Delivery",
     description:
       "We partner with reliable couriers to ensure your parts arrive quickly and safely.",
   },
   {
-    icon: "🛡️",
+    icon: ShieldCheck,
     title: "Warranty Guaranteed",
     description:
       "All products come with manufacturer warranties so you can shop with confidence.",
   },
   {
-    icon: "🔍",
+    icon: Search,
     title: "Expert Fitment",
     description:
       "Our fitment system helps you find the exact part for your vehicle — no guesswork needed.",
@@ -70,10 +71,10 @@ export default function AboutPage() {
 
           {/* Hero text */}
           <div className="absolute inset-0 flex flex-col items-start justify-end px-6 pb-12 sm:px-10 lg:px-16">
-            <span className="mb-3 inline-block rounded-full bg-blue-500/20 px-3 py-1 text-xs font-bold uppercase tracking-widest text-blue-300 backdrop-blur-sm">
+            <span className="mb-3 inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-blue-200">
               Since 2026
             </span>
-            <h1 className="max-w-2xl text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-2xl text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
               Built for Those Who{" "}
               <span className="text-blue-400">Drive with Purpose</span>
             </h1>
@@ -93,10 +94,10 @@ export default function AboutPage() {
               key={stat.label}
               className="flex flex-col items-center gap-1 rounded-2xl border border-slate-200 bg-white px-4 py-6 text-center shadow-sm"
             >
-              <span className="text-3xl font-black tracking-tight text-[#17365d]">
+              <span className="text-3xl font-bold tracking-tight text-[#17365d]">
                 {stat.value}
               </span>
-              <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <span className="text-xs font-medium text-slate-500">
                 {stat.label}
               </span>
             </div>
@@ -109,7 +110,7 @@ export default function AboutPage() {
         {/* Text */}
         <div className="flex flex-col gap-5">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-blue-600">
+            <p className="text-xs font-medium text-blue-600">
               Our Story
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#17365d]">
@@ -152,7 +153,7 @@ export default function AboutPage() {
       {/* ── Values ── */}
       <section className="mb-16">
         <div className="mb-8 text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-blue-600">
+          <p className="text-xs font-medium text-blue-600">
             Why Choose Us
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#17365d]">
@@ -163,12 +164,12 @@ export default function AboutPage() {
           {VALUES.map((v) => (
             <div
               key={v.title}
-              className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-colors hover:border-blue-200"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-2xl">
-                {v.icon}
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                <v.icon size={20} strokeWidth={1.75} aria-hidden />
               </span>
-              <h3 className="text-sm font-bold text-slate-800">{v.title}</h3>
+              <h3 className="text-sm font-semibold text-slate-800">{v.title}</h3>
               <p className="text-sm leading-6 text-slate-500">{v.description}</p>
             </div>
           ))}
@@ -193,7 +194,7 @@ export default function AboutPage() {
           />
           <div className="absolute inset-0 bg-[#17365d]/80" />
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
-            <h2 className="text-2xl font-black text-white sm:text-3xl">
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">
               Ready to Find Your Parts?
             </h2>
             <p className="max-w-md text-sm text-slate-300">
@@ -202,7 +203,7 @@ export default function AboutPage() {
             </p>
             <Link
               href="/products"
-              className="mt-1 inline-flex items-center gap-2 rounded-full bg-blue-500 px-6 py-3 text-sm font-bold text-white transition hover:bg-blue-400"
+              className="mt-1 inline-flex items-center gap-2 rounded-full bg-blue-500 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-400"
             >
               Browse Products →
             </Link>

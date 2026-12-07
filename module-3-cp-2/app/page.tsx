@@ -142,10 +142,10 @@ export default function HomePage() {
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-5 sm:py-8">
         {/* VEHICLE SEARCH */}
         <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 md:p-7">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-blue-600 sm:text-xs">
+          <span className="text-[10px] font-medium text-blue-600 sm:text-xs">
             Vehicle Selector
           </span>
-          <h2 className="mt-1 text-base font-bold text-[#17365d] sm:mt-2 sm:text-xl">
+          <h2 className="mt-1 text-base font-semibold text-[#17365d] sm:mt-2 sm:text-xl">
             Find parts for your vehicle
           </h2>
           <p className="mt-1 text-xs text-slate-500 sm:mt-2 sm:text-sm">
@@ -163,7 +163,7 @@ export default function HomePage() {
                 aria-haspopup="listbox"
                 aria-expanded={brandOpen}
                 onClick={() => { setBrandOpen((o) => !o); setSeriesOpen(false); setModelOpen(false); setEngineOpen(false); }}
-                className={`flex w-full items-center gap-2 border bg-white px-2.5 py-2 text-left text-xs transition sm:gap-3 sm:px-3 sm:py-2.5 sm:text-sm ${
+                className={`flex w-full items-center gap-2 border bg-white px-2.5 py-2 text-left text-xs transition-colors sm:gap-3 sm:px-3 sm:py-2.5 sm:text-sm ${
                   brandOpen ? "border-[#17365d] ring-1 ring-[#17365d]" : selectedBrand ? "border-[#17365d]" : "border-slate-200 hover:border-slate-400"
                 }`}
               >
@@ -178,7 +178,7 @@ export default function HomePage() {
                   {CAR_BRANDS.map((brand) => (
                     <button key={brand} type="button" role="option" aria-selected={selectedBrand === brand}
                       onClick={() => { setSelectedBrand(brand); setSelectedSeries(""); setSelectedModel(""); setSelectedEngine(""); setBrandOpen(false); }}
-                      className={`block w-full border-b border-slate-200 px-3 py-2 text-left text-xs transition last:border-b-0 sm:py-2.5 sm:text-sm ${selectedBrand === brand ? "bg-[#202020] font-medium text-[#f2d21b]" : "text-slate-800 hover:bg-[#202020] hover:text-[#f2d21b]"}`}>
+                      className={`block w-full border-b border-slate-200 px-3 py-2 text-left text-xs transition-colors last:border-b-0 sm:py-2.5 sm:text-sm ${selectedBrand === brand ? "bg-[#202020] font-medium text-[#f2d21b]" : "text-slate-800 hover:bg-[#202020] hover:text-[#f2d21b]"}`}>
                       {brand}
                     </button>
                   ))}
@@ -191,7 +191,7 @@ export default function HomePage() {
               <label className="mb-1 block text-xs font-medium text-slate-600 sm:mb-2 sm:text-sm">Series</label>
               <button type="button" aria-haspopup="listbox" aria-expanded={seriesOpen} disabled={!selectedBrand}
                 onClick={() => { setSeriesOpen((o) => !o); setBrandOpen(false); setModelOpen(false); setEngineOpen(false); }}
-                className={`flex w-full items-center gap-2 border bg-white px-2.5 py-2 text-left text-xs transition disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 sm:gap-3 sm:px-3 sm:py-2.5 sm:text-sm ${
+                className={`flex w-full items-center gap-2 border bg-white px-2.5 py-2 text-left text-xs transition-colors disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 sm:gap-3 sm:px-3 sm:py-2.5 sm:text-sm ${
                   seriesOpen ? "border-[#17365d] ring-1 ring-[#17365d]" : selectedSeries ? "border-[#17365d]" : "border-slate-200 hover:border-slate-400"
                 }`}
               >
@@ -206,7 +206,7 @@ export default function HomePage() {
                   {seriesOptions.map((series) => (
                     <button key={series.name} type="button" role="option" aria-selected={selectedSeries === series.name}
                       onClick={() => { setSelectedSeries(series.name); setSelectedModel(""); setSelectedEngine(""); setSeriesOpen(false); }}
-                      className={`block w-full border-b border-slate-200 px-3 py-2 text-left text-xs transition last:border-b-0 sm:py-2.5 sm:text-sm ${selectedSeries === series.name ? "bg-[#202020] font-medium text-[#f2d21b]" : "text-slate-800 hover:bg-[#202020] hover:text-[#f2d21b]"}`}>
+                      className={`block w-full border-b border-slate-200 px-3 py-2 text-left text-xs transition-colors last:border-b-0 sm:py-2.5 sm:text-sm ${selectedSeries === series.name ? "bg-[#202020] font-medium text-[#f2d21b]" : "text-slate-800 hover:bg-[#202020] hover:text-[#f2d21b]"}`}>
                       {series.name}
                     </button>
                   ))}
@@ -219,7 +219,7 @@ export default function HomePage() {
               <label className="mb-1 block text-xs font-medium text-slate-600 sm:mb-2 sm:text-sm">Model</label>
               <button type="button" aria-haspopup="listbox" aria-expanded={modelOpen} disabled={!selectedSeries}
                 onClick={() => { setModelOpen((o) => !o); setBrandOpen(false); setSeriesOpen(false); setEngineOpen(false); }}
-                className={`flex w-full items-center gap-2 border bg-white px-2.5 py-2 text-left text-xs transition disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 sm:gap-3 sm:px-3 sm:py-2.5 sm:text-sm ${
+                className={`flex w-full items-center gap-2 border bg-white px-2.5 py-2 text-left text-xs transition-colors disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 sm:gap-3 sm:px-3 sm:py-2.5 sm:text-sm ${
                   modelOpen ? "border-[#17365d] ring-1 ring-[#17365d]" : selectedModel ? "border-[#17365d]" : "border-slate-200 hover:border-slate-400"
                 }`}
               >
@@ -234,7 +234,7 @@ export default function HomePage() {
                   {modelOptions.map((model) => (
                     <button key={model.name} type="button" role="option" aria-selected={selectedModel === model.name}
                       onClick={() => { setSelectedModel(model.name); setSelectedEngine(""); setModelOpen(false); }}
-                      className={`block w-full border-b border-slate-200 px-3 py-2 text-left text-xs transition last:border-b-0 sm:py-2.5 sm:text-sm ${selectedModel === model.name ? "bg-[#202020] font-medium text-[#f2d21b]" : "text-slate-800 hover:bg-[#202020] hover:text-[#f2d21b]"}`}>
+                      className={`block w-full border-b border-slate-200 px-3 py-2 text-left text-xs transition-colors last:border-b-0 sm:py-2.5 sm:text-sm ${selectedModel === model.name ? "bg-[#202020] font-medium text-[#f2d21b]" : "text-slate-800 hover:bg-[#202020] hover:text-[#f2d21b]"}`}>
                       {model.name}
                     </button>
                   ))}
@@ -247,7 +247,7 @@ export default function HomePage() {
               <label className="mb-1 block text-xs font-medium text-slate-600 sm:mb-2 sm:text-sm">Engine</label>
               <button type="button" aria-haspopup="listbox" aria-expanded={engineOpen} disabled={!selectedModel}
                 onClick={() => { setEngineOpen((o) => !o); setBrandOpen(false); setSeriesOpen(false); setModelOpen(false); }}
-                className={`flex w-full items-center gap-2 border bg-white px-2.5 py-2 text-left text-xs transition disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 sm:gap-3 sm:px-3 sm:py-2.5 sm:text-sm ${
+                className={`flex w-full items-center gap-2 border bg-white px-2.5 py-2 text-left text-xs transition-colors disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 sm:gap-3 sm:px-3 sm:py-2.5 sm:text-sm ${
                   engineOpen ? "border-[#17365d] ring-1 ring-[#17365d]" : selectedEngine ? "border-[#17365d]" : "border-slate-200 hover:border-slate-400"
                 }`}
               >
@@ -262,7 +262,7 @@ export default function HomePage() {
                   {engineOptions.map((engine) => (
                     <button key={engine} type="button" role="option" aria-selected={selectedEngine === engine}
                       onClick={() => { setSelectedEngine(engine); setEngineOpen(false); }}
-                      className={`block w-full border-b border-slate-200 px-3 py-2 text-left text-xs transition last:border-b-0 sm:py-2.5 sm:text-sm ${selectedEngine === engine ? "bg-[#202020] font-medium text-[#f2d21b]" : "text-slate-800 hover:bg-[#202020] hover:text-[#f2d21b]"}`}>
+                      className={`block w-full border-b border-slate-200 px-3 py-2 text-left text-xs transition-colors last:border-b-0 sm:py-2.5 sm:text-sm ${selectedEngine === engine ? "bg-[#202020] font-medium text-[#f2d21b]" : "text-slate-800 hover:bg-[#202020] hover:text-[#f2d21b]"}`}>
                       {engine}
                     </button>
                   ))}
@@ -274,7 +274,7 @@ export default function HomePage() {
           <div className="mt-3 flex flex-wrap items-center gap-2 sm:mt-5 sm:gap-3">
             <button
               onClick={() => document.getElementById("products")?.scrollIntoView({ behavior: "smooth" })}
-              className="rounded-lg bg-[#17365d] px-5 py-2 text-xs font-semibold text-white transition hover:bg-blue-800 sm:px-7 sm:py-3 sm:text-sm"
+              className="rounded-lg bg-[#17365d] px-5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#1e4a7a] sm:px-7 sm:py-3 sm:text-sm"
             >
               SEARCH
             </button>
@@ -282,7 +282,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => { setSelectedBrand(""); setSelectedSeries(""); setSelectedModel(""); setSelectedEngine(""); setBrandOpen(false); setSeriesOpen(false); setModelOpen(false); setEngineOpen(false); }}
-                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:border-slate-400 hover:bg-slate-50 sm:px-5 sm:py-3 sm:text-sm"
+                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-slate-400 hover:bg-slate-50 sm:px-5 sm:py-3 sm:text-sm"
               >
                 Reset
               </button>
@@ -298,24 +298,29 @@ export default function HomePage() {
           <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-blue-600 sm:text-xs">
-                  OUR CATALOG
+                <p className="text-[10px] font-medium text-blue-600 sm:text-xs">
+                  Catalog
                 </p>
-                <h2 className="mt-0.5 text-base font-bold text-slate-900 sm:mt-1 sm:text-xl">
+                <h2 className="mt-0.5 text-base font-semibold text-slate-900 sm:mt-1 sm:text-xl">
                   Automotive Parts
                 </h2>
               </div>
-              <select
-                value={sort}
-                onChange={(event) => setSort(event.target.value)}
-                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] text-slate-700 outline-none transition focus:border-blue-500 sm:px-3 sm:py-2 sm:text-xs"
-                aria-label="Sort products"
-              >
-                <option value="featured">Featured</option>
-                <option value="name">Name</option>
-                <option value="price-low">Price ↑</option>
-                <option value="price-high">Price ↓</option>
-              </select>
+              <div className="relative">
+                <select
+                  value={sort}
+                  onChange={(event) => setSort(event.target.value)}
+                  aria-label="Sort products"
+                  className="appearance-none rounded-lg border border-slate-200 bg-white py-1.5 pl-2.5 pr-7 text-[11px] text-slate-700 outline-none transition-colors hover:border-slate-400 focus-visible:border-slate-400 focus-visible:ring-2 focus-visible:ring-slate-200 sm:py-2 sm:pl-3 sm:text-xs"
+                >
+                  <option value="featured">Featured</option>
+                  <option value="name">Name, A to Z</option>
+                  <option value="price-low">Price, low to high</option>
+                  <option value="price-high">Price, high to low</option>
+                </select>
+                <svg className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </div>
             </div>
 
             {/* Error */}

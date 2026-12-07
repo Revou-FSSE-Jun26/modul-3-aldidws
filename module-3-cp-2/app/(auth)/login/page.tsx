@@ -9,7 +9,7 @@ import type { AuthResponse } from "@/lib/types";
 import { useAuth } from "@/hooks/useAuth";
 
 const inputClass =
-  "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm placeholder:text-slate-400 outline-none transition focus:border-[#17365d] focus:bg-white focus:ring-2 focus:ring-[#17365d]/10";
+  "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm placeholder:text-slate-400 outline-none transition-colors focus:border-[#17365d] focus:bg-white focus:ring-2 focus:ring-[#17365d]/10";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -67,8 +67,8 @@ export default function LoginPage() {
     <div>
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-black tracking-tight text-[#17365d]">
-          Welcome back
+        <h1 className="text-3xl font-semibold tracking-tight text-slate-900">
+          Sign in
         </h1>
         <p className="mt-1.5 text-sm text-slate-500">
           Sign in to your account to continue shopping.
@@ -103,7 +103,7 @@ export default function LoginPage() {
             onChange={(e) => setPassword(e.target.value)}
             required
             autoComplete="current-password"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 pr-12 text-sm placeholder:text-slate-400 outline-none transition focus:border-[#17365d] focus:bg-white focus:ring-2 focus:ring-[#17365d]/10"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 pr-12 text-sm placeholder:text-slate-400 outline-none transition-colors focus:border-[#17365d] focus:bg-white focus:ring-2 focus:ring-[#17365d]/10"
           />
         </div>
 
@@ -121,7 +121,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="mt-1 w-full rounded-xl bg-[#17365d] py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1e4a7a] disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-1 w-full rounded-xl bg-[#17365d] py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#1e4a7a] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading ? "Signing in…" : "Sign In"}
         </button>

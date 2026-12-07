@@ -21,16 +21,16 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
         {/* Branding */}
         <div className="absolute inset-0 flex flex-col justify-between p-10">
           <Link href="/" className="flex items-center gap-2">
-            <span className="text-xl font-black tracking-tight text-white">
-              REVO <span className="text-amber-400">OTOSHOP</span>
+            <span className="text-xl font-bold tracking-tight text-white">
+              REVO <span className="text-amber-400">Otoshop</span>
             </span>
           </Link>
 
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
-              Premium Auto Parts
+            <p className="text-xs font-medium text-amber-400">
+              Auto parts for BMW owners
             </p>
-            <h2 className="mt-2 text-3xl font-black leading-tight text-white">
+            <h2 className="mt-2 text-3xl font-bold leading-tight text-white">
               The Right Parts <br /> for Your BMW
             </h2>
             <p className="mt-3 max-w-xs text-sm leading-6 text-white/70">
@@ -46,8 +46,8 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
 
         {/* Mobile-only logo */}
         <div className="mb-8 lg:hidden">
-          <Link href="/" className="text-xl font-black tracking-tight text-[#17365d]">
-            REVO <span className="text-amber-400">OTOSHOP</span>
+          <Link href="/" className="text-xl font-bold tracking-tight text-[#17365d]">
+            REVO <span className="text-amber-400">Otoshop</span>
           </Link>
         </div>
 

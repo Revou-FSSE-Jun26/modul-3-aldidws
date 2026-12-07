@@ -98,7 +98,7 @@ export default function ImageUpload({ value, onChange, id = "image-upload", toke
                 type="button"
                 onClick={() => inputRef.current?.click()}
                 disabled={uploading}
-                className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-blue-600 transition hover:bg-blue-50 disabled:opacity-50"
+                className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-blue-600 transition-colors hover:bg-blue-50 disabled:opacity-50"
               >
                 Change
               </button>
@@ -106,7 +106,7 @@ export default function ImageUpload({ value, onChange, id = "image-upload", toke
                 type="button"
                 onClick={handleRemove}
                 aria-label="Remove image"
-                className="rounded-lg p-1.5 text-slate-400 transition hover:bg-red-50 hover:text-red-500"
+                className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-red-50 hover:text-red-500"
               >
                 <X size={14} />
               </button>

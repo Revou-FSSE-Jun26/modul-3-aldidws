@@ -170,7 +170,7 @@ export default function MobileBottomNav() {
             type="button"
             onClick={() => setSheetOpen(false)}
             aria-label="Close categories"
-            className="rounded-full p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            className="rounded-full p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
           >
             <X size={18} />
           </button>
@@ -192,7 +192,7 @@ export default function MobileBottomNav() {
                 <Link
                   key={cat.id}
                   href={getCategoryHref(cat.name)}
-                  className="flex items-center justify-center rounded-lg border border-slate-200 px-2 py-2.5 text-center text-xs font-medium text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100"
+                  className="flex items-center justify-center rounded-lg border border-slate-200 px-2 py-2.5 text-center text-xs font-medium text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100"
                 >
                   {cat.name}
                 </Link>
@@ -205,7 +205,7 @@ export default function MobileBottomNav() {
         <div className="border-t border-slate-100 px-5 py-3">
           <Link
             href="/categories"
-            className="flex w-full items-center justify-center rounded-lg bg-slate-50 py-2.5 text-xs font-semibold text-slate-600 transition hover:bg-blue-50 hover:text-blue-700"
+            className="flex w-full items-center justify-center rounded-lg bg-slate-50 py-2.5 text-xs font-medium text-slate-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
           >
             View all categories →
           </Link>

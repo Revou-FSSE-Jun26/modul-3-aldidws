@@ -68,7 +68,7 @@ export default function ProductCard({
       <Link
         href={productUrl}
         aria-label={`View details of ${name}`}
-        className="relative block aspect-[4/3] overflow-hidden bg-gradient-to-br from-slate-50 to-slate-100"
+        className="relative block aspect-[4/3] overflow-hidden bg-slate-50"
       >
         {image_url && (image_url.startsWith("http://") || image_url.startsWith("https://") || image_url.startsWith("/")) ? (
           <Image
@@ -104,7 +104,7 @@ export default function ProductCard({
 
         {/* Brand */}
         {brand && (
-          <p className="text-[10px] font-bold uppercase tracking-widest text-sky-600">
+          <p className="text-[10px] font-medium text-sky-600">
             {brand}
           </p>
         )}
@@ -118,7 +118,7 @@ export default function ProductCard({
 
         {/* Price + stock */}
         <Link href={productUrl} className="mt-auto block pt-2">
-          <p className="text-base font-extrabold tracking-tight text-slate-900">
+          <p className="text-base font-bold tracking-tight text-slate-900">
             {formattedPrice}
           </p>
           <div className="mt-0.5 flex items-center gap-1.5">
@@ -141,7 +141,7 @@ export default function ProductCard({
                       aria-label="Decrease quantity"
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                       disabled={quantity <= 1}
-                      className="flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-sm font-bold text-slate-700 transition hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-40 active:scale-95"
+                      className="flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       −
                     </button>
@@ -153,7 +153,7 @@ export default function ProductCard({
                       aria-label="Increase quantity"
                       onClick={() => setQuantity((q) => Math.min(stock, Math.max(1, q + 1)))}
                       disabled={quantity >= stock}
-                      className="flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-sm font-bold text-slate-700 transition hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-40 active:scale-95"
+                      className="flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       +
                     </button>
@@ -163,7 +163,7 @@ export default function ProductCard({
                   type="button"
                   onClick={handleAddToCart}
                   disabled={outOfStock}
-                  className="flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 text-[12px] font-semibold text-slate-700 transition hover:bg-slate-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 active:scale-95"
+                  className="flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 text-[12px] font-semibold text-slate-700 transition-colors hover:bg-slate-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ShoppingCart className="h-3.5 w-3.5" />
                   {outOfStock ? "Out of Stock" : "Add to Cart"}
@@ -172,7 +172,7 @@ export default function ProductCard({
             ) : (
               <Link
                 href="/login"
-                className="flex h-8 w-full items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[12px] font-semibold text-slate-600 transition hover:bg-slate-100 active:scale-95"
+                className="flex h-8 w-full items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[12px] font-semibold text-slate-600 transition-colors hover:bg-slate-100"
               >
                 Login to buy
               </Link>
