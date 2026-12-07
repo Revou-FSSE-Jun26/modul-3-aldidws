@@ -51,7 +51,7 @@ export function useAuth(verify = false): AuthState {
   // localStorage is only read in useEffect (client-only).
   const [token, setToken] = useState<string | null>(null);
   const [user, setUser] = useState<User | null>(null);
-  const [status, setStatus] = useState<AuthStatus>("unauthenticated");
+  const [status, setStatus] = useState<AuthStatus>("loading");
 
   const verifiedRef = useRef(false);
 
@@ -78,6 +78,10 @@ export function useAuth(verify = false): AuthState {
         setUser(storedUser);
         setStatus("authenticated");
       }
+      // if token exists but no cached user, stay "loading" until verify completes
+    } else {
+      // no token at all — definitively unauthenticated
+      setStatus("unauthenticated");
     }
   }, []);
 
