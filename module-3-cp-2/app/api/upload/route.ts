@@ -53,14 +53,19 @@ export async function POST(request: NextRequest) {
       cloudinary.uploader.upload_stream(
         { folder: "products", resource_type: "image" },
         (error, result) => {
-          if (error || !result) return reject(error ?? new Error("Upload failed"));
+          if (error || !result) {
+            console.error("[upload] Cloudinary error:", error);
+            return reject(error ?? new Error("Upload failed"));
+          }
           resolve(result as { secure_url: string });
         },
       ).end(buffer);
     });
 
     return NextResponse.json({ url: result.secure_url });
-  } catch {
-    return NextResponse.json({ error: "Upload to Cloudinary failed" }, { status: 500 });
+  } catch (err) {
+    console.error("[upload] Upload failed:", err);
+    const message = err instanceof Error ? err.message : "Upload to Cloudinary failed";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

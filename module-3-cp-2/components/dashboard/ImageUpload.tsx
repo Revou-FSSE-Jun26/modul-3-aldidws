@@ -32,8 +32,12 @@ export default function ImageUpload({ value, onChange, id = "image-upload", toke
       const formData = new FormData();
       formData.append("file", file);
 
+      const headers: Record<string, string> = {};
+      if (token) headers["Authorization"] = `Bearer ${token}`;
+
       const res = await fetch("/api/upload", {
         method: "POST",
+        headers,
         body: formData,
       });
       const data = await res.json();
