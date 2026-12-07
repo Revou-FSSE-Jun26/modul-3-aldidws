@@ -49,19 +49,12 @@ export async function POST(request: NextRequest) {
 
   const arrayBuffer = await file.arrayBuffer();
   const buffer = Buffer.from(arrayBuffer);
+  const base64 = `data:${file.type};base64,${buffer.toString("base64")}`;
 
   try {
-    const result = await new Promise<{ secure_url: string }>((resolve, reject) => {
-      cloudinary.uploader.upload_stream(
-        { folder: "products", resource_type: "image" },
-        (error, result) => {
-          if (error || !result) {
-            console.error("[upload] Cloudinary error:", error);
-            return reject(error ?? new Error("Upload failed"));
-          }
-          resolve(result as { secure_url: string });
-        },
-      ).end(buffer);
+    const result = await cloudinary.uploader.upload(base64, {
+      folder: "products",
+      resource_type: "image",
     });
 
     return NextResponse.json({ url: result.secure_url });
