@@ -4,35 +4,38 @@ import ProductCard from "@/components/ui/ProductCard";
 import AddProductForm from "@/components/dashboard/AddProductForm";
 
 export const dynamic = "force-dynamic";
-
-export const metadata: Metadata = { title: "Products" };
+export const metadata: Metadata = { title: "Products — Dashboard" };
 
 export default async function ProductsPage({
   searchParams,
 }: PageProps<"/products">) {
   const { q, category } = await searchParams;
   const query = (Array.isArray(q) ? q[0] : q)?.toLowerCase().trim() ?? "";
-  const activeCategory =
-    (Array.isArray(category) ? category[0] : category)?.trim() ?? "";
+  const activeCategory = (Array.isArray(category) ? category[0] : category)?.trim() ?? "";
 
   const products = await getProducts({ search: query, category: activeCategory });
 
   return (
-    <div className="flex flex-col gap-4">
-      <p className="text-sm text-foreground/60">
-        {query || activeCategory
-          ? `Showing ${products.length} result${products.length === 1 ? "" : "s"}${
-              query ? ` for "${query}"` : ""
-            }${activeCategory ? ` in ${activeCategory}` : ""}`
-          : `${products.length} products available`}
-      </p>
+    <div className="mx-auto max-w-7xl space-y-8">
 
-      {products.length === 0 ? (
-        <p className="rounded-lg border border-black/10 px-4 py-8 text-center text-foreground/60 dark:border-white/15">
-          No matching products found.
+      {/* Header */}
+      <header className="space-y-1">
+        <p className="text-xs font-medium text-blue-600">Catalog</p>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Products</h1>
+        <p className="text-sm text-slate-500">
+          {query || activeCategory
+            ? `${products.length} result${products.length === 1 ? "" : "s"}${query ? ` for "${query}"` : ""}${activeCategory ? ` in ${activeCategory}` : ""}`
+            : `${products.length} products in catalog`}
         </p>
+      </header>
+
+      {/* Grid */}
+      {products.length === 0 ? (
+        <div className="rounded-xl border border-slate-200 bg-white px-4 py-12 text-center text-sm text-slate-400">
+          No matching products found.
+        </div>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {products.map((product) => (
             <ProductCard
               key={product.id}
@@ -52,9 +55,17 @@ export default async function ProductsPage({
         </div>
       )}
 
-      <section className="mt-6 flex flex-col gap-6 border-t border-black/10 pt-6 dark:border-white/15">
-        <AddProductForm />
+      {/* Add product */}
+      <section className="border-t border-slate-200 pt-8">
+        <div className="mb-6 space-y-1">
+          <h2 className="text-base font-semibold text-slate-900">Add product</h2>
+          <p className="text-sm text-slate-500">Fill in the details to add a new product to the catalog.</p>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <AddProductForm />
+        </div>
       </section>
+
     </div>
   );
 }

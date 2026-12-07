@@ -1,44 +1,39 @@
 import Link from "next/link";
 import AddCategoryForm from "@/components/dashboard/AddCategoryForm";
 import { getCategories } from "@/lib/api";
+import { LayoutGrid } from "lucide-react";
 
 export const dynamic = "force-dynamic";
-
-export const metadata = {
-  title: "Categories — Revo Otoshop",
-};
+export const metadata = { title: "Categories — Dashboard" };
 
 export default async function CategoriesPage() {
   const categories = await getCategories();
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="mx-auto max-w-7xl space-y-8">
 
-      {/* Page header */}
-      <div className="flex flex-col gap-1">
-        <p className="text-xs font-bold uppercase tracking-widest text-blue-600">
-          Manage
-        </p>
-        <h1 className="text-2xl font-black tracking-tight text-slate-900">
-          Categories
-        </h1>
+      {/* Header */}
+      <header className="space-y-1">
+        <p className="text-xs font-medium text-blue-600">Catalog</p>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Categories</h1>
         <p className="text-sm text-slate-500">
-          {categories.length} categor{categories.length === 1 ? "y" : "ies"} available
+          {categories.length} categor{categories.length === 1 ? "y" : "ies"} in catalog
         </p>
-      </div>
+      </header>
 
+      {/* Grid */}
       {categories.length === 0 ? (
-        <p className="rounded-xl border border-slate-200 px-4 py-10 text-center text-sm text-slate-500">
+        <div className="rounded-xl border border-slate-200 bg-white px-4 py-12 text-center text-sm text-slate-400">
           No categories yet. Add one below.
-        </p>
+        </div>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
           {categories.map((category) => (
             <Link
               key={category.id}
               href={`/dashboard/categories/${category.id}`}
               aria-label={`Manage ${category.name}`}
-              className="group rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             >
               <div className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md">
 
@@ -53,25 +48,12 @@ export default async function CategoriesPage() {
                     />
                   ) : (
                     <div className="flex h-full items-center justify-center">
-                      <svg
-                        className="h-8 w-8 text-slate-300"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth={1.5}
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 21h18M6.75 6.75h.008v.008H6.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"
-                        />
-                      </svg>
+                      <LayoutGrid size={24} className="text-slate-300" aria-hidden />
                     </div>
                   )}
 
-                  {/* Product count badge */}
                   {typeof category.productCount === "number" && (
-                    <span className="absolute right-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
+                    <span className="absolute right-2 top-2 rounded-md bg-black/60 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white backdrop-blur-sm">
                       {category.productCount}
                     </span>
                   )}
@@ -98,9 +80,15 @@ export default async function CategoriesPage() {
         </div>
       )}
 
-      {/* Add category form */}
-      <section className="flex flex-col border-t border-slate-200 pt-8">
-        <AddCategoryForm />
+      {/* Add category */}
+      <section className="border-t border-slate-200 pt-8">
+        <div className="mb-6 space-y-1">
+          <h2 className="text-base font-semibold text-slate-900">Add category</h2>
+          <p className="text-sm text-slate-500">Create a new product category for the catalog.</p>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <AddCategoryForm />
+        </div>
       </section>
 
     </div>
