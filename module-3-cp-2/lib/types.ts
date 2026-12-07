@@ -1,3 +1,6 @@
+export type OrderStatus = 'pending' | 'processing' | 'shipped' | 'delivered' | 'completed' | 'cancelled';
+export type UserRole = 'admin' | 'customer';
+
 export interface Product {
   id: number | string;
   name: string;
@@ -31,7 +34,7 @@ export interface Order {
   orderNumber?: string;
   customerName: string;
   total: number;
-  status: string;
+  status: OrderStatus;
   createdAt?: string;
   recipientName?: string;
   recipientPhone?: string;
@@ -54,7 +57,7 @@ export interface User {
   id: number | string;
   name: string;
   email: string;
-  role: string;
+  role: UserRole;
 }
 
 export interface AuthResponse {

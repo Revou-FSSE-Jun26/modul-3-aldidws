@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
   },
 
   turbopack: {
+    // TODO: This CSS loader config may become unnecessary — verify after upgrading @tailwindcss/turbopack.
     rules: {
       '*.css': {
         loaders: ['@tailwindcss/turbopack'],

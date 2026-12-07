@@ -1,4 +1,4 @@
-import type { Order, OrderItem, Category, Product } from "./types";
+import type { Order, OrderItem, Category, Product, OrderStatus, UserRole } from "./types";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://revo-otoshop.onrender.com";
@@ -170,7 +170,8 @@ export async function getProducts(
       if (match) {
         params.set("category_id", String(match.id));
       }
-    } catch {
+    } catch (e) {
+      console.error('[getProducts] Failed to resolve category:', e);
     }
   }
 
@@ -283,7 +284,7 @@ function mapOrder(raw: RawOrder): Order {
     orderNumber: raw.order_number ?? undefined,
     customerName: raw.customer_name ?? raw.recipient_name ?? "",
     total: Number(raw.total),
-    status: raw.status,
+    status: raw.status as OrderStatus,
     createdAt: raw.created_at ?? undefined,
     recipientName: raw.recipient_name ?? undefined,
     recipientPhone: raw.recipient_phone ?? undefined,
@@ -488,6 +489,7 @@ export async function deleteCategory(
   await writeFetch<void>(`/categories/${id}`, "DELETE", undefined, token);
 }
 
+// TODO: consider using writeFetch here if 401/422 error messages need to be surfaced to the UI.
 export async function getMyOrders(token: string): Promise<Order[]> {
   const data = await apiFetch<{ orders: RawOrder[] }>("/orders", {
     headers: authHeader(token),
@@ -495,6 +497,7 @@ export async function getMyOrders(token: string): Promise<Order[]> {
   return data.orders.map(mapOrder);
 }
 
+// TODO: consider using writeFetch here if 401/422 error messages need to be surfaced to the UI.
 export async function getOrder(
   id: string,
   token: string,
@@ -549,17 +552,65 @@ export async function createOrder(
     })),
   };
 
-  const data = await apiFetch<{ order: RawOrder }>("/orders", {
-    method: "POST",
-    body: JSON.stringify(payload),
-    headers: authHeader(token),
-  });
+  const data = await writeFetch<{ order: RawOrder }>('/orders', 'POST', payload, token);
 
   return mapOrder(data.order);
 }
 
+// --- Upload ----------------------------------------------------------------
+
+export interface UploadImageResult {
+  url: string;
+  public_id: string;
+}
+
+export async function uploadProductImage(
+  file: File,
+  token: string,
+): Promise<UploadImageResult> {
+  const url = `${API_BASE_URL}/upload/product-image`;
+
+  const formData = new FormData();
+  formData.append("image", file);
+
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method: "POST",
+      headers: authHeader(token),
+      body: formData,
+      cache: "no-store",
+    });
+  } catch {
+    throw new ApiError(
+      "Unable to reach the server. Check your connection and try again.",
+      0,
+      `Unable to connect to the API at ${url}.`,
+    );
+  }
+
+  if (!res.ok) {
+    const technicalMessage = `Request to ${url} failed with status ${res.status}.`;
+    let backendMessage: string | null = null;
+    try {
+      const parsed = (await res.json()) as { message?: string } | null;
+      backendMessage = parsed?.message ?? null;
+    } catch {
+      backendMessage = null;
+    }
+    throw new ApiError(
+      backendMessage ?? `Upload failed with status ${res.status}.`,
+      res.status,
+      technicalMessage,
+    );
+  }
+
+  return (await res.json()) as UploadImageResult;
+}
+
 // --- Admin -----------------------------------------------------------------
 
+/** Same endpoint as getMyOrders (/orders). The backend applies role-based filtering: admins receive all orders, customers receive only their own. Kept as a separate function for call-site clarity. */
 export async function getAdminOrders(token: string): Promise<Order[]> {
   const data = await apiFetch<{ orders: RawOrder[] }>("/orders", {
     headers: authHeader(token),
@@ -580,8 +631,8 @@ export async function getDashboardStats(
   token: string,
 ): Promise<DashboardStats> {
   const [products, categories, orders] = await Promise.all([
-    getProducts(),
-    getCategories(),
+    getProducts(undefined, { revalidate: 60, tags: ['products', 'categories'] }),
+    getCategories({ revalidate: 60, tags: ['products', 'categories'] }),
     getAdminOrders(token),
   ]);
 
