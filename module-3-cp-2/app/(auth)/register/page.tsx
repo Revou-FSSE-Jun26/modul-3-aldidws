@@ -64,8 +64,8 @@ export default function RegisterPage() {
         throw new AuthError(data?.message ?? `Request failed with status ${res.status}.`, res.status);
       }
       const result = (await res.json()) as AuthResponse;
-      localStorage.setItem("token", result.token);
-      localStorage.setItem("user", JSON.stringify(result.user));
+      // Token and user are stored in httpOnly cookies by the route handler.
+      // No localStorage write needed.
       router.push(result.user.role === "admin" ? "/dashboard" : "/");
     } catch (err) {
       setError(

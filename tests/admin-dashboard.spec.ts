@@ -2,10 +2,10 @@ import { test, expect, type Page } from '@playwright/test';
 import { fillStable, gotoHydrated } from './helpers';
 
 async function loginAsAdmin(page: Page) {
-  await gotoHydrated(page, '/auth/login');
+  await gotoHydrated(page, '/login');
   await fillStable(page, '#email', 'admin@example.com');
   await page.locator('#password').fill('admin12345');
-  await page.getByRole('button', { name: 'Login' }).click();
+  await page.getByRole('button', { name: 'Sign In' }).click();
   await expect(page).toHaveURL(/\/dashboard/);
 }
 

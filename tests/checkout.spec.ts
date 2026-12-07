@@ -79,7 +79,7 @@ test.describe('Checkout', () => {
     await page.locator('#shipping_postal_code').fill('12345');
     await page.getByRole('button', { name: 'Place order' }).click();
 
-    await expect(page).toHaveURL(/\/auth\/login\?redirect=/);
+    await expect(page).toHaveURL(/\/login\?redirect=/);
   });
 
   test('"Back to cart" returns to the cart page', async ({ page }) => {
@@ -93,11 +93,11 @@ test.describe('Checkout', () => {
 
   test('a logged-in customer can place an order', async ({ page }) => {
     // Log in as the mock customer.
-    await gotoHydrated(page, '/auth/login');
+    await gotoHydrated(page, '/login');
     await fillStable(page, '#email', 'customer@example.com');
     await page.locator('#password').fill('customer12345');
-    await page.getByRole('button', { name: 'Login' }).click();
-    await expect(page).not.toHaveURL(/\/auth\/login/);
+    await page.getByRole('button', { name: 'Sign In' }).click();
+    await expect(page).not.toHaveURL(/\/login/);
 
     // Add a product to the cart.
     await page.goto('/products');

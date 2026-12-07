@@ -10,12 +10,7 @@ export type FitmentProduct = {
   fitments?: Fitment[] | null;
 };
 
-export const PRODUCT_FITMENT: Record<string, Fitment[]> = {
-  "BC-COILOVER-DEMO": [
-    { brand: "BMW", series: "3 Series" },
-    { brand: "BMW", series: "5 Series" },
-  ],
-};
+export const PRODUCT_FITMENT: Record<string, Fitment[]> = {};
 
 export function getProductFitments(product: FitmentProduct): Fitment[] {
   if (Array.isArray(product.fitments) && product.fitments.length > 0) {

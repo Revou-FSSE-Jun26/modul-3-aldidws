@@ -1,10 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, startTransition } from "react";
 import { AuthError, getMe } from "@/lib/auth";
 import type { User } from "@/lib/types";
 
-const TOKEN_KEY = "token";
 const USER_KEY = "user";
 
 export type AuthStatus = "loading" | "authenticated" | "unauthenticated";
@@ -41,10 +40,16 @@ function readStoredUser(): User | null {
   }
 }
 
-function readStoredToken(): string | null {
+/** Read the session token from the `token` httpOnly cookie via document.cookie.
+ *  httpOnly cookies are NOT visible to JS; this reads a non-httpOnly fallback
+ *  or returns null if the cookie is httpOnly (as intended for security). The
+ *  actual auth check is performed server-side; the client relies on the
+ *  cached user stored in localStorage. */
+function readTokenFromCookie(): string | null {
   if (typeof window === "undefined") return null;
   try {
-    return localStorage.getItem(TOKEN_KEY);
+    const match = document.cookie.match(/(?:^|;\s*)token=([^;]+)/);
+    return match ? decodeURIComponent(match[1]) : null;
   } catch {
     return null;
   }
@@ -52,7 +57,7 @@ function readStoredToken(): string | null {
 
 export function useAuth(verify = false): AuthState {
   // Always start with the same values on server and client to avoid hydration mismatch.
-  // localStorage is only read in useEffect (client-only).
+  // Cookie / localStorage is only read in useEffect (client-only).
   const [token, setToken] = useState<string | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [status, setStatus] = useState<AuthStatus>("loading");
@@ -60,12 +65,11 @@ export function useAuth(verify = false): AuthState {
   const verifiedRef = useRef(false);
 
   const logout = useCallback(() => {
-    // Clear HttpOnly cookie server-side, then clean up localStorage
+    // Clear httpOnly cookie server-side
     fetch('/api/auth/logout', { method: 'POST' }).catch(() => {
       // ignore network errors during logout
     });
     try {
-      localStorage.removeItem(TOKEN_KEY);
       localStorage.removeItem(USER_KEY);
     } catch {
       // ignore storage errors
@@ -76,21 +80,29 @@ export function useAuth(verify = false): AuthState {
     verifiedRef.current = false;
   }, []);
 
-  // Step 1: read localStorage after hydration (client-only)
+  // Step 1: read cookie token and cached user after hydration (client-only)
   useEffect(() => {
-    const storedToken = readStoredToken();
+    // The token cookie is httpOnly so document.cookie won't expose it.
+    // We detect auth state by presence of a cached user in localStorage,
+    // which is written after a successful /me verification.
     const storedUser = readStoredUser();
-    if (storedToken) {
-      setToken(storedToken);
+    // Also try to read a non-httpOnly token cookie as a lightweight signal.
+    const cookieToken = readTokenFromCookie();
+
+    startTransition(() => {
       if (storedUser) {
+        // Cached user present — treat as authenticated until verified otherwise
         setUser(storedUser);
+        setToken(cookieToken ?? "cookie");
         setStatus("authenticated");
+      } else if (cookieToken) {
+        // Cookie exists but no cached user — stay loading until verify completes
+        setToken(cookieToken);
+      } else {
+        // No cookie, no cached user — definitively unauthenticated
+        setStatus("unauthenticated");
       }
-      // if token exists but no cached user, stay "loading" until verify completes
-    } else {
-      // no token at all — definitively unauthenticated
-      setStatus("unauthenticated");
-    }
+    });
   }, []);
 
   // Step 2: optionally verify token against the server (runs once per token)
@@ -99,13 +111,13 @@ export function useAuth(verify = false): AuthState {
     verifiedRef.current = true;
 
     let cancelled = false;
-    getMe(token)
+    // Use the cookie token if available, otherwise fall back to the sentinel
+    const authToken = readTokenFromCookie() ?? token;
+    getMe(authToken)
       .then((fresh) => {
         if (cancelled) return;
         setUser(fresh);
         try {
-          // SECURITY NOTE: Token stored in localStorage is accessible to JS and vulnerable to XSS.
-          // TODO: Replace with HttpOnly cookies via a Next.js Route Handler in production.
           localStorage.setItem(USER_KEY, JSON.stringify(fresh));
         } catch {
           // ignore

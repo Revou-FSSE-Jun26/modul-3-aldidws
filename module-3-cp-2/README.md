@@ -34,7 +34,7 @@ The app is built entirely on the Next.js App Router and talks to an external RES
 - **Register** (`/register`) and **Login** (`/login`) — backed by the auth API, with a show/hide password field.
 - **Profile** (`/profile`) — signed-in user details, with optional server-side token re-verification.
 - **Role-aware UI** — admin vs. customer navigation and access, derived from the user's role.
-- Session (token + user) persisted to `localStorage`, so you stay logged in across reloads.
+- Session (token + user) is now secured via `httpOnly` cookies set by Next.js Route Handlers (`app/api/auth/login/route.ts`, `app/api/auth/register/route.ts`), so the auth token is not readable by JavaScript (XSS protection). The user profile is cached in `localStorage` for fast client-side reads.
 
 ### Orders
 
@@ -61,7 +61,7 @@ The app is built entirely on the Next.js App Router and talks to an external RES
 - **`lucide-react`** — icon set used across UI components.
 - **`react-hot-toast`** — toast notifications for user-facing feedback (form submissions, errors).
 - **`next/navigation`** — client-side routing primitives (`useRouter`, `usePathname`, `useSearchParams`, `useParams`, `notFound`, `redirect`) used across search, auth, cart, checkout, and dashboard flows.
-- **`localStorage`** — session persistence (auth token + user under `token` / `user`) and cart persistence (under `cart`).
+- **`localStorage`** — user cache (under `user`) and cart persistence (under `cart`).
 - **`NEXT_PUBLIC_API_BASE_URL`** / **`NEXT_PUBLIC_AUTH_BASE_URL`** — public environment variables pointing the catalog and auth API clients at the backend.
 - **Playwright** — end-to-end test suite covering auth, cart, categories, checkout, home, navigation, products, and protected routes.
 - **Vercel** — deployment platform. The app is deployed via the Vercel Next.js integration; environment variables (`NEXT_PUBLIC_API_BASE_URL`, `NEXT_PUBLIC_AUTH_BASE_URL`) are configured in the Vercel project settings.
@@ -237,9 +237,9 @@ e2e/
 - The catalog API returns wrapped responses (`{ products: [...] }`, `{ product: {...} }`, etc.). `lib/api.ts` unwraps these and maps fields such as `image_url` → `imageUrl` and `category_name` → `category`, and converts the string `price` into a number. API failures throw an `ApiError` carrying the HTTP status.
 - The `/orders` endpoint requires authentication (`Authorization: Bearer <token>`). Without a valid token the orders page surfaces an error state. Log in first to obtain a token (stored in `localStorage` after login/register).
 - Order creation goes through `createOrder(...)`, and the admin dashboard uses `getAdminOrders(...)` and `getDashboardStats(...)`, all of which require a bearer token.
-- Authentication lives in `lib/auth.ts` (`register`, `login`, `getMe`) and `hooks/useAuth.ts`. `useAuth()` reads the token and user from `localStorage`; passing `useAuth(true)` re-verifies the token against `/me` and logs out on a 401. Admin-only UI is gated by `isAdmin` (derived from `user.role === "admin"`) and the `AdminGuard` component.
+- Authentication lives in `lib/auth.ts` (`register`, `login`, `getMe`) and `hooks/useAuth.ts`. `useAuth()` reads the user from a localStorage cache and an httpOnly cookie set by the Next.js route handlers; passing `useAuth(true)` re-verifies the token against `/me` and logs out on a 401. Admin-only UI is gated by `isAdmin` (derived from `user.role === "admin"`) and the `AdminGuard` component.
 - The cart is entirely client-side. `context/CartContext.tsx` exposes a `CartProvider` (wired up in the root layout) and `hooks/useCart.ts` provides the `useCart()` hook, persisting the cart to `localStorage` under the `cart` key so it survives reloads.
-- The auth token and user are stored in `localStorage` (under `token` and `user`), which is readable by any script (XSS token-theft risk); migrating the token to an `httpOnly` cookie set by a server route is a recommended future security hardening (deferred).
+- The auth token is stored in an `httpOnly` cookie set by the server-side route handlers, so it is not accessible to JavaScript. The user object is cached in `localStorage` (under `user`) for fast client reads.
 - Product fitment data comes from the API's `fitments` field on each product. `lib/product-fitment.ts` normalizes this data and provides a local SKU-based fallback (`PRODUCT_FITMENT`) for products whose API response lacks fitment entries. `lib/vehicle-data.ts` holds the full vehicle hierarchy (brands → series → models → engines) used by the home page selector.
 
 ## Deploy on Vercel

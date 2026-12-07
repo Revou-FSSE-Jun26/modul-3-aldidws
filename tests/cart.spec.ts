@@ -59,6 +59,6 @@ test.describe('Cart', () => {
     await page.goto('/cart');
     await page.getByRole('button', { name: 'Proceed to checkout' }).click();
 
-    await expect(page).toHaveURL(/\/auth\/login\?redirect=/);
+    await expect(page).toHaveURL(/\/login\?redirect=/);
   });
 });

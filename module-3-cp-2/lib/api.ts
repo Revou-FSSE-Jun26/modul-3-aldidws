@@ -161,19 +161,10 @@ export async function getProducts(
   if (search) {
     params.set("q", search);
   }
-  if (category) {
-    try {
-      const categories = await getCategories(cacheOptions);
-      const match = categories.find(
-        (c) => c.name.trim().toLowerCase() === category.toLowerCase(),
-      );
-      if (match) {
-        params.set("category_id", String(match.id));
-      }
-    } catch (e) {
-      console.error('[getProducts] Failed to resolve category:', e);
-    }
-  }
+  // Category filtering is handled by the in-memory matchesCategory filter below.
+  // Resolving category name → ID via getCategories on every request was removed
+  // to avoid a redundant nested API call; the backend also returns category_name
+  // per product, so the client-side filter is sufficient.
 
   const queryString = params.toString();
   const data = await apiFetch<{ products: RawProduct[] }>(
@@ -213,8 +204,9 @@ export async function getProduct(
       cacheOptions,
     );
     return mapProduct(data.product);
-  } catch {
-    return null;
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 404) return null;
+    throw err;
   }
 }
 
@@ -240,8 +232,9 @@ export async function getCategory(
       cacheOptions,
     );
     return mapCategory(data.category);
-  } catch {
-    return null;
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 404) return null;
+    throw err;
   }
 }
 
@@ -582,6 +575,9 @@ export async function getDashboardStats(
   const [products, categories, orders] = await Promise.all([
     getProducts(undefined, { revalidate: 60, tags: ['products', 'categories'] }),
     getCategories({ revalidate: 60, tags: ['products', 'categories'] }),
+    // Orders are fetched with a 30-second revalidation window: fresh enough for
+    // the dashboard overview without hammering the API on every render.
+    // TODO: request backend pagination (limit=5) to avoid full order fetch
     getAdminOrders(token),
   ]);
 

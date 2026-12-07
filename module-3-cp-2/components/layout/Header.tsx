@@ -8,6 +8,7 @@ import {
   useEffect,
   useRef,
   useState,
+  startTransition,
   type FormEvent,
 } from "react";
 import {
@@ -47,10 +48,10 @@ export default function Header() {
   const router = useRouter();
 
   const { totalItems } = useCart();
-  const { status, logout, user, isAdmin: isAdminRaw } = useAuth(true);
+  const { status, logout, user, isAdmin: isAdminRaw } = useAuth();
 
   const [mounted, setMounted] = useState(false);
-  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => { startTransition(() => setMounted(true)); }, []);
   const isAdmin = mounted && isAdminRaw;
   const isAuthenticated = mounted && status === "authenticated";
   const cartCount = mounted ? totalItems : 0;

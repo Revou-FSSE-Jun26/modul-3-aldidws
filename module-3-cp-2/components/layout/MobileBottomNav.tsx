@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Home, LayoutGrid, LayoutDashboard, ShoppingCart, UserRound, X } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
 import { useAuth } from "@/hooks/useAuth";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, startTransition } from "react";
 import { getCategories } from "@/lib/api";
 
 type Category = Awaited<ReturnType<typeof getCategories>>[number];
@@ -30,7 +30,7 @@ export default function MobileBottomNav() {
     setSheetOpen(false);
   }, [pathname]);
 
-  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => { startTransition(() => setMounted(true)); }, []);
 
   // Load categories lazily on first open
   useEffect(() => {

@@ -6,6 +6,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  startTransition,
 } from "react";
 
 export interface CartItem {
@@ -63,8 +64,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    setItems(readStoredItems());
-    setHydrated(true);
+    startTransition(() => {
+      setItems(readStoredItems());
+      setHydrated(true);
+    });
   }, []);
 
   useEffect(() => {
@@ -98,7 +101,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setItems((prev) =>
       quantity <= 0
         ? prev.filter((i) => i.id !== id)
-        : prev.map((i) => (i.id === id ? { ...i, quantity } : i)),
+        : prev.map((i) => {
+            if (i.id !== id) return i;
+            const capped = i.stock != null ? Math.min(quantity, i.stock) : quantity;
+            return { ...i, quantity: capped };
+          }),
     );
   }, []);
 
