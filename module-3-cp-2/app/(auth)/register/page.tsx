@@ -74,7 +74,7 @@ export default function RegisterPage() {
           Create account
         </h1>
         <p className="mt-1.5 text-sm text-slate-500">
-          Register to start shopping for BMW parts.
+          Register to start shopping for automotive parts.
         </p>
       </div>
 

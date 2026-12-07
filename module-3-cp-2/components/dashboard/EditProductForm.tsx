@@ -185,18 +185,6 @@ export default function EditProductForm({ product, onSubmit, onCancel }: EditPro
     getCategories().then((cats) => setCategories(cats.map((c) => c.name)));
   }, []);
 
-  // Reset when product changes
-  const [currentId, setCurrentId] = useState(product.id);
-  if (product.id !== currentId) {
-    setCurrentId(product.id);
-    setValues(toFormValues(product));
-    setErrors({});
-    setSaved(false);
-    setSubmitError(null);
-    setFitments(product.fitments ?? []);
-    setDraft(EMPTY_FITMENT);
-  }
-
   const seriesOptions = useMemo<VehicleSeries[]>(
     () => (draft.brand ? (VEHICLE_DATA[draft.brand] ?? []) : []),
     [draft.brand],
@@ -402,7 +390,7 @@ export default function EditProductForm({ product, onSubmit, onCancel }: EditPro
             <input id="edit-imageUrl" name="imageUrl" type="url"
               placeholder="https://example.com/image.jpg"
               value={values.imageUrl} onChange={handleChange} className={input} />
-            {values.imageUrl && (
+            {values.imageUrl.startsWith('https://') && (
               <div className="mt-1 overflow-hidden rounded-xl border border-slate-200 bg-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={values.imageUrl} alt="Product preview"

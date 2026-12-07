@@ -71,7 +71,7 @@ export default function Header() {
     let cancelled = false;
     async function loadCategories() {
       try {
-        const data = await getCategories();
+        const data = await getCategories({ revalidate: 300, tags: ['categories'] });
         if (!cancelled) {
           setCategories(data);
           setCategoriesError(false);

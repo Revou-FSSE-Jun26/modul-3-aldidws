@@ -24,7 +24,7 @@ export default function AdminProductActions({
 
   return (
     <section className="mt-6 border-t border-black/10 pt-6 dark:border-white/15">
-      <EditProductForm product={product} />
+      <EditProductForm key={product.id} product={product} />
       <DeleteProductForm product={product} />
     </section>
   );

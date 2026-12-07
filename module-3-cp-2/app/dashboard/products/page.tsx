@@ -15,36 +15,25 @@ export default async function ProductsPage({
   const activeCategory =
     (Array.isArray(category) ? category[0] : category)?.trim() ?? "";
 
-  const products = await getProducts();
-
-  const filtered = products.filter((product) => {
-    const matchesQuery = query
-      ? product.name.toLowerCase().includes(query) ||
-        (product.description ?? "").toLowerCase().includes(query)
-      : true;
-    const matchesCategory = activeCategory
-      ? product.category === activeCategory
-      : true;
-    return matchesQuery && matchesCategory;
-  });
+  const products = await getProducts({ search: query, category: activeCategory });
 
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-foreground/60">
         {query || activeCategory
-          ? `Showing ${filtered.length} result${filtered.length === 1 ? "" : "s"}${
+          ? `Showing ${products.length} result${products.length === 1 ? "" : "s"}${
               query ? ` for "${query}"` : ""
             }${activeCategory ? ` in ${activeCategory}` : ""}`
           : `${products.length} products available`}
       </p>
 
-      {filtered.length === 0 ? (
+      {products.length === 0 ? (
         <p className="rounded-lg border border-black/10 px-4 py-8 text-center text-foreground/60 dark:border-white/15">
           No matching products found.
         </p>
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-          {filtered.map((product) => (
+          {products.map((product) => (
             <ProductCard
               key={product.id}
               id={product.id}

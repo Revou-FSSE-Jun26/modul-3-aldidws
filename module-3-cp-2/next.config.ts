@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     dangerouslyAllowSVG: true,
     contentDispositionType: 'attachment',
     contentSecurityPolicy: "default-src 'self'; img-src 'self' https://ik.imagekit.io https:; script-src 'none'; sandbox;",
+    // TODO: enumerate specific hostnames (e.g. res.cloudinary.com) instead of wildcards
     remotePatterns: [
       {
         protocol: 'https',
@@ -14,12 +15,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: '**',
-        pathname: '/**',
-      },
-      {
-        protocol: 'http',
-        hostname: '**',
+        hostname: 'res.cloudinary.com',
         pathname: '/**',
       },
     ],

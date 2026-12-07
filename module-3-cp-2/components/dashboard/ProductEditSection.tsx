@@ -14,7 +14,7 @@ export default function ProductEditSection({ product: initialProduct }: ProductE
 
   return (
     <div className="flex flex-col gap-8">
-      <EditProductForm product={product} onSubmit={setProduct} />
+      <EditProductForm key={product.id} product={product} onSubmit={setProduct} />
 
       {/* Delete */}
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">

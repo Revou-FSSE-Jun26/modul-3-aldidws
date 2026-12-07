@@ -6,10 +6,10 @@ import ErrorState from "@/components/ui/ErrorState";
 import { getDashboardStats, type DashboardStats } from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
 
-const rupiahFormatter = new Intl.NumberFormat("id-ID");
+const rupiahFormatter = new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 });
 
 function formatRupiah(value: number): string {
-  return `Rp ${rupiahFormatter.format(value)}`;
+  return rupiahFormatter.format(value);
 }
 
 function formatDate(iso?: string): string {

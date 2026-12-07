@@ -9,9 +9,7 @@ export const metadata = {
 };
 
 export default async function CategoriesPage() {
-  const categories = await getCategories({
-    tags: ["categories"],
-  });
+  const categories = await getCategories();
 
   return (
     <div className="flex flex-col gap-8">

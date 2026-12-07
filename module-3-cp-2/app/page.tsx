@@ -5,35 +5,11 @@ import HeroSlider from "@/components/ui/HeroSlider";
 import { VEHICLE_DATA, CAR_BRANDS } from "@/lib/vehicle-data";
 import {
   productMatchesVehicle,
-  type Fitment,
 } from "@/lib/product-fitment";
 import ProductCard from "@/components/ui/ProductCard";
 import { CheckCircle2 } from "lucide-react";
-
-const API_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL ||
-  "https://revo-otoshop.onrender.com";
-
-interface Product {
-  id: number;
-  sku: string;
-  name: string;
-  brand: string;
-  description: string;
-  price: number | string;
-  stock: number;
-  image_url: string | null;
-  is_featured: boolean;
-  is_active: boolean;
-  category_id: number;
-  category_name: string;
-  fitments?: Array<{
-    brand: string;
-    series?: string;
-    model?: string;
-    engine?: string;
-  }> | null;
-}
+import { getProducts } from "@/lib/api";
+import type { Product } from "@/lib/types";
 
 const formatPrice = (price: number | string) =>
   new Intl.NumberFormat("id-ID", {
@@ -43,6 +19,7 @@ const formatPrice = (price: number | string) =>
   }).format(Number(price));
 
 export default function HomePage() {
+  // TODO M1: homepage is a full Client Component; consider extracting product fetch to a Server Component wrapper once vehicle-selector state can be lifted to URL params.
   const [products, setProducts] = useState<Product[]>([]);
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All Products");
@@ -75,55 +52,22 @@ export default function HomePage() {
   );
 
   useEffect(() => {
-    const controller = new AbortController();
-
-    async function fetchProducts() {
-      try {
-        setLoading(true);
-        setError("");
-
-        const response = await fetch(`${API_URL}/products`, {
-          signal: controller.signal,
-        });
-
-        if (!response.ok) {
-          throw new Error(`Unable to load products (${response.status}).`);
-        }
-
-        const data = await response.json();
-
-        if (!Array.isArray(data.products)) {
-          throw new Error("The product API returned an unexpected response.");
-        }
-
-        setProducts(
-          data.products.filter((product: Product) => product.is_active)
-        );
-      } catch (err) {
-        if (err instanceof Error && err.name === "AbortError") return;
-
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Something went wrong while loading products."
-        );
-      } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
-      }
-    }
-
-    fetchProducts();
-
-    return () => controller.abort();
+    getProducts()
+      .then((data) => {
+        setProducts(data.filter((p) => p.is_active !== false));
+        setLoading(false);
+      })
+      .catch((err) => {
+        setError(err instanceof Error ? err.message : "Something went wrong while loading products.");
+        setLoading(false);
+      });
   }, []);
 
   const categories = useMemo(
     () => [
       "All Products",
       ...Array.from(
-        new Set(products.map((product) => product.category_name))
+        new Set(products.map((product) => product.category))
       ).filter(Boolean),
     ],
     [products]
@@ -137,19 +81,22 @@ export default function HomePage() {
         product.name,
         product.brand,
         product.sku,
-        product.category_name,
+        product.category,
       ].some((value) => value?.toLowerCase().includes(query));
 
       const matchesCategory =
         selectedCategory === "All Products" ||
-        product.category_name === selectedCategory;
+        product.category === selectedCategory;
 
-      const matchesVehicle = productMatchesVehicle(product, {
-        brand: selectedBrand,
-        series: selectedSeries,
-        model: selectedModel,
-        engine: selectedEngine,
-      });
+      const matchesVehicle = productMatchesVehicle(
+        { sku: product.sku ?? '', fitments: product.fitments },
+        {
+          brand: selectedBrand,
+          series: selectedSeries,
+          model: selectedModel,
+          engine: selectedEngine,
+        },
+      );
 
       return matchesSearch && matchesCategory && matchesVehicle;
     });
@@ -449,7 +396,7 @@ export default function HomePage() {
                     description={product.description}
                     brand={product.brand}
                     sku={product.sku}
-                    image_url={product.image_url}
+                    image_url={product.imageUrl}
                     is_featured={product.is_featured}
                   />
                 ))}

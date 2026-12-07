@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { createProduct, getCategories, type ProductFitmentInput } from "@/lib/api";
@@ -53,7 +53,6 @@ export default function AddProductForm() {
   const [descOpen, setDescOpen] = useState(false);
 
   const [fitments, setFitments] = useState<ProductFitmentInput[]>([]);
-  const fitmentsRef = useRef<ProductFitmentInput[]>([]);
   const [draft, setDraft] = useState<FitmentDraft>(EMPTY_FITMENT);
   const [fitmentError, setFitmentError] = useState<string | null>(null);
 
@@ -92,17 +91,13 @@ export default function AddProductForm() {
     if (draft.engine) entry.engine = draft.engine;
     const dup = fitments.some((f) => f.brand === entry.brand && (f.series ?? "") === (entry.series ?? "") && (f.model ?? "") === (entry.model ?? "") && (f.engine ?? "") === (entry.engine ?? ""));
     if (dup) { setFitmentError("This fitment is already added."); return; }
-    const next = [...fitmentsRef.current, entry];
-    fitmentsRef.current = next;
-    setFitments(next);
+    setFitments((prev) => [...prev, entry]);
     setDraft(EMPTY_FITMENT);
     setFitmentError(null);
   }
 
   function handleRemoveFitment(i: number) {
-    const next = fitmentsRef.current.filter((_, j) => j !== i);
-    fitmentsRef.current = next;
-    setFitments(next);
+    setFitments((prev) => prev.filter((_, j) => j !== i));
   }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -114,11 +109,10 @@ export default function AddProductForm() {
     if (!token) { setSubmitError("You must be signed in."); return; }
     setSubmitting(true);
     try {
-      await createProduct({ name: values.name.trim(), price: Number(values.price), stock: Number(values.stock), description: values.description.trim() || undefined, sku: values.sku.trim() || undefined, brand: values.brand.trim() || undefined, imageUrl: values.imageUrl.trim() || undefined, category: values.category.trim() || undefined, fitments: fitmentsRef.current }, token);
+      await createProduct({ name: values.name.trim(), price: Number(values.price), stock: Number(values.stock), description: values.description.trim() || undefined, sku: values.sku.trim() || undefined, brand: values.brand.trim() || undefined, imageUrl: values.imageUrl.trim() || undefined, category: values.category.trim() || undefined, fitments: fitments }, token);
       setValues(EMPTY_FORM);
       setErrors({});
       setFitments([]);
-      fitmentsRef.current = [];
       setDraft(EMPTY_FITMENT);
       toast.success("Product created");
       router.refresh();
@@ -212,7 +206,7 @@ export default function AddProductForm() {
           <div className={fld}>
             <label htmlFor="add-imageUrl" className={lbl}>Image URL <span className="font-normal normal-case text-slate-400">(optional)</span></label>
             <input id="add-imageUrl" name="imageUrl" type="url" placeholder="https://example.com/image.jpg" value={values.imageUrl} onChange={handleChange} className={inp} />
-            {values.imageUrl && /^https?:\/\//.test(values.imageUrl) && (
+            {values.imageUrl && values.imageUrl.startsWith('https://') && (
               <div className="mt-1 overflow-hidden rounded-xl border border-slate-200 bg-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={values.imageUrl} alt="Product preview" className="h-32 w-full object-contain p-2" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
