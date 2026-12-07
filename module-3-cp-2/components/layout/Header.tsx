@@ -292,7 +292,7 @@ export default function Header() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="text-sm font-medium text-slate-500 transition hover:text-red-600"
+                  className="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-100 hover:text-red-700 active:bg-red-200"
                 >
                   Logout
                 </button>
@@ -357,7 +357,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="whitespace-nowrap text-sm font-medium text-red-600"
+                className="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-100 hover:text-red-700 active:bg-red-200"
               >
                 Logout
               </button>

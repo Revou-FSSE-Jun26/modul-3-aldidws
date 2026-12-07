@@ -34,7 +34,6 @@ export default function ImageUpload({ value, onChange, id = "image-upload", toke
 
       const res = await fetch("/api/upload", {
         method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
         body: formData,
       });
       const data = await res.json();

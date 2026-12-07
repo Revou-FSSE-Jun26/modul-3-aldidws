@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import Card from "@/components/ui/Card";
 import { useCart } from "@/hooks/useCart";
 import { useAuth } from "@/hooks/useAuth";
 import { createOrder } from "@/lib/api";
@@ -38,7 +37,7 @@ const PHONE_PATTERN = /^[+\d][\d\s-]{6,}$/;
 const POSTAL_PATTERN = /^\d{4,10}$/;
 
 const FIELD_CLASS =
-  "rounded-md border border-black/15 bg-background px-3 py-2 text-sm outline-none focus:border-foreground/40 dark:border-white/20";
+  "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm placeholder:text-slate-400 outline-none transition focus:border-[#17365d] focus:bg-white focus:ring-2 focus:ring-[#17365d]/10";
 
 interface FieldConfig {
   name: keyof FormValues;
@@ -52,7 +51,7 @@ interface FieldConfig {
 const FIELDS: FieldConfig[] = [
   { name: "recipient_name", label: "Recipient name" },
   { name: "recipient_phone", label: "Recipient phone", type: "tel" },
-  { name: "shipping_address", label: "Shipping address", type: "text", },
+  { name: "shipping_address", label: "Shipping address", type: "text" },
   { name: "shipping_city", label: "City" },
   { name: "shipping_province", label: "Province" },
   { name: "shipping_postal_code", label: "Postal code", type: "text" },
@@ -198,11 +197,16 @@ export default function CheckoutPage() {
   // --- Auth loading --------------------------------------------------------
   if (status === "loading") {
     return (
-      <div className="flex flex-col gap-6">
-        <h1 className="text-2xl font-bold tracking-tight">Checkout</h1>
-        <p className="py-10 text-center text-sm text-foreground/60" aria-live="polite">
-          Loading…
-        </p>
+      <div className="min-h-screen bg-slate-50 px-4 py-12 sm:px-6">
+        <div className="mx-auto max-w-4xl">
+          <div className="mb-8">
+            <h1 className="text-3xl font-black tracking-tight text-[#17365d]">Checkout</h1>
+            <p className="mt-1.5 text-sm text-slate-500">Complete your order.</p>
+          </div>
+          <p className="py-10 text-center text-sm text-slate-400" aria-live="polite">
+            Loading…
+          </p>
+        </div>
       </div>
     );
   }
@@ -210,156 +214,168 @@ export default function CheckoutPage() {
   // --- Empty cart ----------------------------------------------------------
   if (items.length === 0) {
     return (
-      <div className="flex flex-col gap-6">
-        <h1 className="text-2xl font-bold tracking-tight">Checkout</h1>
-        <Card className="flex flex-col items-center gap-3 py-10 text-center">
-          <p className="text-foreground/60">
-            Your cart is empty, so there is nothing to check out.
-          </p>
-          <Link
-            href="/products"
-            className="rounded-md bg-foreground px-4 py-2 text-sm font-semibold text-background hover:opacity-90"
-          >
-            Browse products
-          </Link>
-        </Card>
+      <div className="min-h-screen bg-slate-50 px-4 py-12 sm:px-6">
+        <div className="mx-auto max-w-4xl">
+          <div className="mb-8">
+            <h1 className="text-3xl font-black tracking-tight text-[#17365d]">Checkout</h1>
+            <p className="mt-1.5 text-sm text-slate-500">Complete your order.</p>
+          </div>
+          <div className="flex flex-col items-center gap-4 rounded-2xl border border-slate-200 bg-white px-6 py-14 text-center shadow-sm">
+            <p className="text-sm text-slate-500">Your cart is empty, so there is nothing to check out.</p>
+            <Link
+              href="/products"
+              className="mt-1 rounded-xl bg-[#17365d] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#1e4a7a] active:bg-[#122a4a]"
+            >
+              Browse products
+            </Link>
+          </div>
+        </div>
       </div>
     );
   }
 
   // --- Checkout form + summary --------------------------------------------
   return (
-    <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-bold tracking-tight">Checkout</h1>
+    <div className="min-h-screen bg-slate-50 px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-4xl">
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_20rem]">
-        {/* Shipping details form */}
-        <Card>
-          <form
-            onSubmit={handleSubmit}
-            noValidate
-            className="flex flex-col gap-4"
-          >
-            <h2 className="text-lg font-semibold">Shipping details</h2>
+        {/* Page header */}
+        <div className="mb-8">
+          <h1 className="text-3xl font-black tracking-tight text-[#17365d]">Checkout</h1>
+          <p className="mt-1.5 text-sm text-slate-500">
+            Fill in your shipping details to complete the order.
+          </p>
+        </div>
 
-            {FIELDS.map((config) => {
-              const { name, label, type, multiline, placeholder, optional } =
-                config;
-              const error = errors[name];
-              const shared = {
-                id: name,
-                name,
-                value: values[name],
-                onChange: handleChange,
-                placeholder,
-                "aria-invalid": Boolean(error),
-                className: FIELD_CLASS,
-              } as const;
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_20rem]">
 
-              return (
-                <div key={name} className="flex flex-col gap-1">
-                  <label htmlFor={name} className="text-sm font-medium">
-                    {label}
-                    {optional && (
-                      <span className="ml-1 text-xs font-normal text-foreground/50">
-                        (optional)
-                      </span>
+          {/* Shipping details form */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+
+              <div className="mb-1 border-b border-slate-100 pb-4">
+                <h2 className="text-base font-black tracking-tight text-[#17365d]">Shipping details</h2>
+                <p className="mt-0.5 text-xs text-slate-400">All fields are required unless marked optional.</p>
+              </div>
+
+              {FIELDS.map((config) => {
+                const { name, label, type, multiline, placeholder, optional } = config;
+                const error = errors[name];
+                const shared = {
+                  id: name,
+                  name,
+                  value: values[name],
+                  onChange: handleChange,
+                  placeholder,
+                  "aria-invalid": Boolean(error),
+                  className: `${FIELD_CLASS}${error ? " border-red-300 focus:border-red-400 focus:ring-red-400/10" : ""}`,
+                } as const;
+
+                return (
+                  <div key={name} className="flex flex-col gap-1.5">
+                    <label htmlFor={name} className="text-sm font-semibold text-slate-700">
+                      {label}
+                      {optional && (
+                        <span className="ml-1 text-xs font-normal text-slate-400">(optional)</span>
+                      )}
+                    </label>
+                    {multiline ? (
+                      <textarea {...shared} rows={3} />
+                    ) : (
+                      <input
+                        {...shared}
+                        type={type ?? "text"}
+                        {...(type === "number" ? { min: 0, inputMode: "numeric" as const } : {})}
+                      />
                     )}
-                  </label>
-                  {multiline ? (
-                    <textarea {...shared} rows={3} />
-                  ) : (
-                    <input
-                      {...shared}
-                      type={type ?? "text"}
-                      {...(type === "number"
-                        ? { min: 0, inputMode: "numeric" as const }
-                        : {})}
-                    />
-                  )}
-                  {error && (
-                    <p className="text-xs text-red-500" aria-live="polite">
-                      {error}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
+                    {error && (
+                      <p className="flex items-center gap-1 text-xs text-red-500" aria-live="polite">
+                        <span aria-hidden>⚠</span>{error}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
 
-            {submitError && (
-              <p
-                role="alert"
-                className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900/40 dark:bg-red-950/20 dark:text-red-300"
-              >
-                {submitError}
-              </p>
-            )}
-
-            <button
-              type="submit"
-              disabled={submitting}
-              className="w-full rounded-md bg-foreground px-4 py-2 text-sm font-semibold text-background hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {submitting ? "Placing order…" : "Place order"}
-            </button>
-          </form>
-        </Card>
-
-        {/* Order summary */}
-        <div className="flex flex-col gap-4">
-          <Card className="flex flex-col gap-4">
-            <h2 className="text-lg font-semibold">Order summary</h2>
-            <ul className="flex flex-col gap-3">
-              {items.map((item) => (
-                <li
-                  key={item.id}
-                  className="flex items-start justify-between gap-3 text-sm"
+              {submitError && (
+                <div
+                  role="alert"
+                  aria-live="polite"
+                  className="flex items-start gap-2 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-600"
                 >
-                  <span className="flex flex-col">
-                    <span className="font-medium">{item.name}</span>
-                    <span className="text-foreground/60">
-                      {item.quantity} &times; Rp{" "}
-                      {item.price.toLocaleString("id-ID")}
+                  <span className="mt-0.5 shrink-0">⚠</span>
+                  {submitError}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="mt-1 w-full rounded-xl bg-[#17365d] py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1e4a7a] active:bg-[#122a4a] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {submitting ? "Placing order…" : "Place order"}
+              </button>
+            </form>
+          </div>
+
+          {/* Order summary */}
+          <div className="flex flex-col gap-4">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+
+              <div className="mb-4 border-b border-slate-100 pb-3">
+                <h2 className="text-base font-black tracking-tight text-[#17365d]">Order summary</h2>
+              </div>
+
+              <ul className="flex flex-col gap-3">
+                {items.map((item) => (
+                  <li key={item.id} className="flex items-start justify-between gap-3 text-sm">
+                    <span className="flex flex-col">
+                      <span className="font-semibold text-slate-800">{item.name}</span>
+                      <span className="text-xs text-slate-400">
+                        {item.quantity} &times; Rp {item.price.toLocaleString("id-ID")}
+                      </span>
                     </span>
-                  </span>
-                  <span className="whitespace-nowrap font-semibold">
-                    Rp {(item.price * item.quantity).toLocaleString("id-ID")}
-                  </span>
-                </li>
-              ))}
-            </ul>
+                    <span className="whitespace-nowrap text-sm font-bold text-slate-800">
+                      Rp {(item.price * item.quantity).toLocaleString("id-ID")}
+                    </span>
+                  </li>
+                ))}
+              </ul>
 
-            <div className="flex flex-col gap-2 border-t border-black/10 pt-3 text-sm dark:border-white/15">
-              <div className="flex items-center justify-between text-foreground/70">
-                <span>
-                  Subtotal ({totalItems} item{totalItems === 1 ? "" : "s"})
+              <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4 text-sm">
+                <div className="flex items-center justify-between text-slate-500">
+                  <span>Subtotal ({totalItems} item{totalItems === 1 ? "" : "s"})</span>
+                  <span>Rp {totalPrice.toLocaleString("id-ID")}</span>
+                </div>
+                <div className="flex items-center justify-between text-slate-500">
+                  <span>Shipping</span>
+                  <span>Rp {shippingCost.toLocaleString("id-ID")}</span>
+                </div>
+                <div className="flex items-center justify-between text-slate-500">
+                  <span>Discount</span>
+                  <span>&minus; Rp {discount.toLocaleString("id-ID")}</span>
+                </div>
+              </div>
+
+              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4">
+                <span className="text-sm font-semibold text-slate-500">Total</span>
+                <span className="text-lg font-black text-[#17365d]">
+                  Rp {grandTotal.toLocaleString("id-ID")}
                 </span>
-                <span>Rp {totalPrice.toLocaleString("id-ID")}</span>
-              </div>
-              <div className="flex items-center justify-between text-foreground/70">
-                <span>Shipping</span>
-                <span>Rp {shippingCost.toLocaleString("id-ID")}</span>
-              </div>
-              <div className="flex items-center justify-between text-foreground/70">
-                <span>Discount</span>
-                <span>&minus; Rp {discount.toLocaleString("id-ID")}</span>
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-black/10 pt-3 dark:border-white/15">
-              <span className="text-sm text-foreground/60">Total</span>
-              <span className="text-lg font-bold">
-                Rp {grandTotal.toLocaleString("id-ID")}
-              </span>
-            </div>
-          </Card>
+            <p className="text-center text-sm text-slate-500">
+              Changed your mind?{" "}
+              <Link
+                href="/cart"
+                className="font-semibold text-[#17365d] transition hover:underline"
+              >
+                Back to cart
+              </Link>
+            </p>
+          </div>
 
-          <Link
-            href="/cart"
-            className="text-center text-sm font-medium text-foreground/70 hover:underline"
-          >
-            &larr; Back to cart
-          </Link>
         </div>
       </div>
     </div>

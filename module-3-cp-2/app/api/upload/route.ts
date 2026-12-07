@@ -1,21 +1,21 @@
-import { v2 as cloudinary } from "cloudinary";
 import { NextRequest, NextResponse } from "next/server";
 import { getMe } from "@/lib/auth";
 
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-});
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://revo-otoshop.onrender.com";
 
 export async function POST(request: NextRequest) {
+  // Read token from HttpOnly cookie or Authorization header
+  const cookieToken = request.cookies.get("token")?.value;
   const authHeader = request.headers.get("Authorization");
-  const token = authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : null;
+  const headerToken = authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : null;
+  const token = cookieToken || headerToken;
 
   if (!token) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
+  // Verify token and admin role
   let user;
   try {
     user = await getMe(token);
@@ -27,37 +27,44 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
+  // Forward the multipart form data to the backend
   const formData = await request.formData();
-  const file = formData.get("file");
 
+  // Backend expects field name "image"
+  const file = formData.get("file");
   if (!file || !(file instanceof File)) {
     return NextResponse.json({ error: "No file provided" }, { status: 400 });
   }
 
-  if (!file.type.startsWith("image/")) {
-    return NextResponse.json({ error: "File must be an image" }, { status: 400 });
-  }
+  const backendForm = new FormData();
+  backendForm.append("image", file);
 
-  if (file.size > 5 * 1024 * 1024) {
-    return NextResponse.json({ error: "File size must not exceed 5MB" }, { status: 400 });
-  }
-
-  const arrayBuffer = await file.arrayBuffer();
-  const buffer = Buffer.from(arrayBuffer);
-
+  let res: Response;
   try {
-    const result = await new Promise<{ secure_url: string }>((resolve, reject) => {
-      cloudinary.uploader.upload_stream(
-        { folder: "products", resource_type: "image" },
-        (error, result) => {
-          if (error || !result) return reject(error ?? new Error("Upload failed"));
-          resolve(result as { secure_url: string });
-        },
-      ).end(buffer);
+    res = await fetch(`${API_BASE_URL}/upload/product-image`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+      body: backendForm,
     });
-
-    return NextResponse.json({ url: result.secure_url });
   } catch {
-    return NextResponse.json({ error: "Upload to Cloudinary failed" }, { status: 500 });
+    return NextResponse.json({ error: "Unable to reach upload server" }, { status: 502 });
   }
+
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    console.error("[upload] Backend error:", res.status, text);
+    return NextResponse.json(
+      { error: `Upload failed with status ${res.status}` },
+      { status: res.status },
+    );
+  }
+
+  const data = await res.json() as { url?: string; secure_url?: string; public_id?: string };
+  const url = data.url ?? data.secure_url;
+
+  if (!url) {
+    return NextResponse.json({ error: "No URL returned from upload server" }, { status: 502 });
+  }
+
+  return NextResponse.json({ url, public_id: data.public_id });
 }
