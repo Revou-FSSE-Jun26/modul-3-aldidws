@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import AddCategoryForm from "@/components/dashboard/AddCategoryForm";
 import { getCategories } from "@/lib/api";
 
@@ -46,12 +45,11 @@ export default async function CategoriesPage() {
                 {/* Image */}
                 <div className="relative aspect-square w-full overflow-hidden bg-slate-50">
                   {category.imageUrl ? (
-                    <Image
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
                       src={category.imageUrl}
                       alt={category.name}
-                      fill
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   ) : (
                     <div className="flex h-full items-center justify-center">
