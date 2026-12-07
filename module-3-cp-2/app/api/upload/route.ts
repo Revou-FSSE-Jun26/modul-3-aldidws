@@ -2,13 +2,15 @@ import { v2 as cloudinary } from "cloudinary";
 import { NextRequest, NextResponse } from "next/server";
 import { getMe } from "@/lib/auth";
 
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-});
-
 export async function POST(request: NextRequest) {
+  // Configure per-request so env vars are always fresh (Vercel edge cache safe)
+  cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET,
+  });
+
+  console.log("[upload] Cloudinary config check — cloud_name:", process.env.CLOUDINARY_CLOUD_NAME ?? "MISSING", "api_key:", process.env.CLOUDINARY_API_KEY ? "SET" : "MISSING");
   // Read token from httpOnly cookie or Authorization header
   const cookieToken = request.cookies.get("token")?.value;
   const authHeader = request.headers.get("Authorization");
