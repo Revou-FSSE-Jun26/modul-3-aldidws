@@ -39,6 +39,7 @@ export default function LoginPage() {
       const result = await login({ email, password });
       localStorage.setItem("token", result.token);
       localStorage.setItem("user", JSON.stringify(result.user));
+      document.cookie = `token=${result.token}; path=/; SameSite=Strict`;
       const safeRedirect = redirectTo?.startsWith("/") ? redirectTo : null;
       router.push(safeRedirect ?? (result.user.role === "admin" ? "/dashboard" : "/"));
     } catch (err) {

@@ -56,6 +56,7 @@ export default function RegisterPage() {
       const result = await register({ name, email, password, confirmPassword });
       localStorage.setItem("token", result.token);
       localStorage.setItem("user", JSON.stringify(result.user));
+      document.cookie = `token=${result.token}; path=/; SameSite=Strict`;
       router.push(result.user.role === "admin" ? "/dashboard" : "/");
     } catch (err) {
       setError(

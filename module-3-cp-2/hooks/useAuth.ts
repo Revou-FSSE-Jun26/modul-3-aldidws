@@ -63,6 +63,7 @@ export function useAuth(verify = false): AuthState {
     try {
       localStorage.removeItem(TOKEN_KEY);
       localStorage.removeItem(USER_KEY);
+      document.cookie = "token=; path=/; max-age=0";
     } catch {
       // ignore storage errors
     }
