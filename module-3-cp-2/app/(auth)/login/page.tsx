@@ -47,8 +47,11 @@ export default function LoginPage() {
         throw new AuthError(data?.message ?? `Request failed with status ${res.status}.`, res.status);
       }
       const result = (await res.json()) as AuthResponse;
-      // Token and user are stored in httpOnly cookies by the route handler.
-      // No localStorage write needed.
+      // Token is stored in an httpOnly cookie by the route handler (not JS-readable).
+      // Cache the user object in localStorage so useAuth can hydrate immediately.
+      localStorage.setItem("user", JSON.stringify(result.user));
+      // Also store token in localStorage so client-side API calls (orders, checkout) can send the bearer token.
+      localStorage.setItem("token", result.token);
       const safeRedirect = redirectTo?.startsWith("/") ? redirectTo : null;
       router.push(safeRedirect ?? (result.user.role === "admin" ? "/dashboard" : "/"));
     } catch (err) {
