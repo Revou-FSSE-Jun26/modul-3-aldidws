@@ -553,10 +553,15 @@ export async function createOrder(
 // --- Admin -----------------------------------------------------------------
 
 /** Same endpoint as getMyOrders (/orders). The backend applies role-based filtering: admins receive all orders, customers receive only their own. Kept as a separate function for call-site clarity. */
-export async function getAdminOrders(token: string): Promise<Order[]> {
-  const data = await apiFetch<{ orders: RawOrder[] }>("/orders", {
-    headers: authHeader(token),
-  });
+export async function getAdminOrders(
+  token: string,
+  cacheOptions?: CacheOptions,
+): Promise<Order[]> {
+  const data = await apiFetch<{ orders: RawOrder[] }>(
+    "/orders",
+    { headers: authHeader(token) },
+    cacheOptions,
+  );
   return data.orders.map(mapOrder);
 }
 
@@ -578,7 +583,7 @@ export async function getDashboardStats(
     // Orders are fetched with a 30-second revalidation window: fresh enough for
     // the dashboard overview without hammering the API on every render.
     // TODO: request backend pagination (limit=5) to avoid full order fetch
-    getAdminOrders(token),
+    getAdminOrders(token, { revalidate: 30 }),
   ]);
 
   const totalRevenue = orders.reduce((sum, order) => sum + order.total, 0);

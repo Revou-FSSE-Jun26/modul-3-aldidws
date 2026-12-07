@@ -91,9 +91,12 @@ export function useAuth(verify = false): AuthState {
 
     startTransition(() => {
       if (storedUser) {
-        // Cached user present — treat as authenticated until verified otherwise
+        // Cached user present — treat as authenticated.
+        // Only set a token if one is actually readable (non-httpOnly case or
+        // local dev). With httpOnly cookies, cookieToken is null and we do NOT
+        // store a sentinel so the verify step is skipped safely.
         setUser(storedUser);
-        setToken(cookieToken ?? "cookie");
+        if (cookieToken) setToken(cookieToken);
         setStatus("authenticated");
       } else if (cookieToken) {
         // Cookie exists but no cached user — stay loading until verify completes
