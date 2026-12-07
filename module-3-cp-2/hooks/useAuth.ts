@@ -60,10 +60,13 @@ export function useAuth(verify = false): AuthState {
   const verifiedRef = useRef(false);
 
   const logout = useCallback(() => {
+    // Clear HttpOnly cookie server-side, then clean up localStorage
+    fetch('/api/auth/logout', { method: 'POST' }).catch(() => {
+      // ignore network errors during logout
+    });
     try {
       localStorage.removeItem(TOKEN_KEY);
       localStorage.removeItem(USER_KEY);
-      document.cookie = "token=; path=/; max-age=0";
     } catch {
       // ignore storage errors
     }

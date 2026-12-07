@@ -4,7 +4,8 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import PasswordInput from "@/components/ui/PasswordInput";
-import { AuthError, register } from "@/lib/auth";
+import { AuthError } from "@/lib/auth";
+import type { AuthResponse } from "@/lib/types";
 import { useAuth } from "@/hooks/useAuth";
 
 const inputClass =
@@ -53,10 +54,18 @@ export default function RegisterPage() {
 
     setLoading(true);
     try {
-      const result = await register({ name, email, password, confirmPassword });
+      const res = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, password, confirmPassword }),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as { message?: string } | null;
+        throw new AuthError(data?.message ?? `Request failed with status ${res.status}.`, res.status);
+      }
+      const result = (await res.json()) as AuthResponse;
       localStorage.setItem("token", result.token);
       localStorage.setItem("user", JSON.stringify(result.user));
-      document.cookie = `token=${result.token}; path=/; SameSite=Strict`;
       router.push(result.user.role === "admin" ? "/dashboard" : "/");
     } catch (err) {
       setError(
