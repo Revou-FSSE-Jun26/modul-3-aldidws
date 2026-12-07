@@ -1,7 +1,6 @@
 "use client";
 
-
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AuthError, getMe } from "@/lib/auth";
 import type { User } from "@/lib/types";
 
@@ -48,15 +47,13 @@ function readStoredToken(): string | null {
 }
 
 export function useAuth(verify = false): AuthState {
-  const [token, setToken] = useState<string | null>(() => readStoredToken());
-  const [user, setUser] = useState<User | null>(() => readStoredUser());
-  const [status, setStatus] = useState<AuthStatus>(() => {
-    const storedToken = readStoredToken();
-    const storedUser = readStoredUser();
-    if (!storedToken) return "unauthenticated";
-    if (storedToken && storedUser) return "authenticated";
-    return "unauthenticated";
-  });
+  // Always start with the same values on server and client to avoid hydration mismatch.
+  // localStorage is only read in useEffect (client-only).
+  const [token, setToken] = useState<string | null>(null);
+  const [user, setUser] = useState<User | null>(null);
+  const [status, setStatus] = useState<AuthStatus>("unauthenticated");
+
+  const verifiedRef = useRef(false);
 
   const logout = useCallback(() => {
     try {
@@ -68,18 +65,29 @@ export function useAuth(verify = false): AuthState {
     setUser(null);
     setToken(null);
     setStatus("unauthenticated");
+    verifiedRef.current = false;
   }, []);
 
+  // Step 1: read localStorage after hydration (client-only)
   useEffect(() => {
-    if (!verify) return;
-
     const storedToken = readStoredToken();
-    if (!storedToken) return;
-
     const storedUser = readStoredUser();
+    if (storedToken) {
+      setToken(storedToken);
+      if (storedUser) {
+        setUser(storedUser);
+        setStatus("authenticated");
+      }
+    }
+  }, []);
+
+  // Step 2: optionally verify token against the server (runs once per token)
+  useEffect(() => {
+    if (!verify || !token || verifiedRef.current) return;
+    verifiedRef.current = true;
 
     let cancelled = false;
-    getMe(storedToken)
+    getMe(token)
       .then((fresh) => {
         if (cancelled) return;
         setUser(fresh);
@@ -88,22 +96,25 @@ export function useAuth(verify = false): AuthState {
           // TODO: Replace with HttpOnly cookies via a Next.js Route Handler in production.
           localStorage.setItem(USER_KEY, JSON.stringify(fresh));
         } catch {
+          // ignore
         }
         setStatus("authenticated");
       })
       .catch((err) => {
         if (cancelled) return;
+        verifiedRef.current = false;
         if (err instanceof AuthError && err.status === 401) {
           logout();
         } else {
-          setStatus(storedUser ? "authenticated" : "unauthenticated");
+          // Network error etc — keep existing cached state
+          setStatus(readStoredUser() ? "authenticated" : "unauthenticated");
         }
       });
 
     return () => {
       cancelled = true;
     };
-  }, [verify, logout]);
+  }, [verify, token, logout]);
 
   return {
     status,

@@ -12,6 +12,7 @@ import {
 } from "@/lib/vehicle-data";
 import type { Product } from "@/lib/types";
 import { Pencil, X, Plus, Car, ChevronDown } from "lucide-react";
+import ImageUpload from "./ImageUpload";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -384,20 +385,14 @@ export default function EditProductForm({ product, onSubmit, onCancel }: EditPro
             </button>
           </div>
 
-          {/* Image URL */}
+          {/* Image Upload */}
           <div className={field}>
-            <label htmlFor="edit-imageUrl" className={label}>Image URL <span className="font-normal normal-case text-slate-400">(optional)</span></label>
-            <input id="edit-imageUrl" name="imageUrl" type="url"
-              placeholder="https://example.com/image.jpg"
-              value={values.imageUrl} onChange={handleChange} className={input} />
-            {values.imageUrl.startsWith('https://') && (
-              <div className="mt-1 overflow-hidden rounded-xl border border-slate-200 bg-white">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={values.imageUrl} alt="Product preview"
-                  className="h-32 w-full object-contain p-2"
-                  onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
-              </div>
-            )}
+            <label htmlFor="edit-image-upload" className={label}>Gambar Produk <span className="font-normal normal-case text-slate-400">(optional)</span></label>
+            <ImageUpload
+              id="edit-image-upload"
+              value={values.imageUrl}
+              onChange={(url) => { setValues((p) => ({ ...p, imageUrl: url })); setSaved(false); }}
+            />
           </div>
         </div>
 

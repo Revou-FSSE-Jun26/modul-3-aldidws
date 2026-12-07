@@ -49,9 +49,11 @@ export default function Header() {
   const { totalItems } = useCart();
   const { status, logout, user, isAdmin: isAdminRaw } = useAuth(true);
 
-  const [mounted] = useState(() => typeof window !== "undefined");
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
   const isAdmin = mounted && isAdminRaw;
   const isAuthenticated = mounted && status === "authenticated";
+  const cartCount = mounted ? totalItems : 0;
 
   const [searchQuery, setSearchQuery] = useState("");
   const [urlQuery, setUrlQuery] = useState("");
@@ -310,16 +312,16 @@ export default function Header() {
           {!isAdmin && (
             <Link
               href="/cart"
-              aria-label={`Shopping cart, ${totalItems} item${totalItems !== 1 ? "s" : ""}`}
+              aria-label={`Shopping cart, ${cartCount} item${cartCount !== 1 ? "s" : ""}`}
               className="relative hidden sm:flex shrink-0 items-center justify-center rounded-lg border border-slate-200 p-3 text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
             >
               <ShoppingCart size={21} />
-              {totalItems > 0 && (
+              {cartCount > 0 && (
                 <span
                   aria-hidden="true"
                   className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-xs font-bold text-white"
                 >
-                  {totalItems}
+                  {cartCount}
                 </span>
               )}
             </Link>

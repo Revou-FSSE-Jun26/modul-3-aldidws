@@ -15,7 +15,7 @@ export default function MobileBottomNav() {
   const { totalItems } = useCart();
   const { status, isAdmin: isAdminRaw } = useAuth(true);
 
-  const [mounted] = useState(() => typeof window !== "undefined");
+  const [mounted, setMounted] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [categories, setCategories] = useState<Category[]>([]);
   const [categoriesLoading, setCategoriesLoading] = useState(false);
@@ -29,6 +29,8 @@ export default function MobileBottomNav() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setSheetOpen(false);
   }, [pathname]);
+
+  useEffect(() => { setMounted(true); }, []);
 
   // Load categories lazily on first open
   useEffect(() => {
@@ -49,6 +51,7 @@ export default function MobileBottomNav() {
 
   const isAdmin = mounted && isAdminRaw;
   const isAuthenticated = mounted && status === "authenticated";
+  const cartCount = mounted ? totalItems : 0;
 
   function isActive(href: string) {
     return href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -106,15 +109,15 @@ export default function MobileBottomNav() {
             <span>Dashboard</span>
           </Link>
         ) : (
-          <Link href="/cart" aria-label={`Cart (${totalItems})`} className={itemClass(isActive("/cart"))}>
+          <Link href="/cart" aria-label={`Cart (${cartCount})`} className={itemClass(isActive("/cart"))}>
             <span className="relative">
               <ShoppingCart size={iconSize} />
-              {totalItems > 0 && (
+              {cartCount > 0 && (
                 <span
                   aria-hidden="true"
                   className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white"
                 >
-                  {totalItems}
+                  {cartCount}
                 </span>
               )}
             </span>

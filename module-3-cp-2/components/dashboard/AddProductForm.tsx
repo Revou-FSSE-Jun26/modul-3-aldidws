@@ -8,6 +8,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { VEHICLE_DATA, CAR_BRANDS, type VehicleSeries } from "@/lib/vehicle-data";
 import { Pencil, Plus, Car, ChevronDown } from "lucide-react";
 import DescriptionModal from "./DescriptionModal";
+import ImageUpload from "./ImageUpload";
 
 interface FormValues {
   name: string; price: string; stock: string; description: string;
@@ -202,16 +203,14 @@ export default function AddProductForm() {
             </button>
           </div>
 
-          {/* Image URL */}
+          {/* Image Upload */}
           <div className={fld}>
-            <label htmlFor="add-imageUrl" className={lbl}>Image URL <span className="font-normal normal-case text-slate-400">(optional)</span></label>
-            <input id="add-imageUrl" name="imageUrl" type="url" placeholder="https://example.com/image.jpg" value={values.imageUrl} onChange={handleChange} className={inp} />
-            {values.imageUrl && values.imageUrl.startsWith('https://') && (
-              <div className="mt-1 overflow-hidden rounded-xl border border-slate-200 bg-white">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={values.imageUrl} alt="Product preview" className="h-32 w-full object-contain p-2" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
-              </div>
-            )}
+            <label htmlFor="add-image-upload" className={lbl}>Gambar Produk <span className="font-normal normal-case text-slate-400">(optional)</span></label>
+            <ImageUpload
+              id="add-image-upload"
+              value={values.imageUrl}
+              onChange={(url) => setValues((p) => ({ ...p, imageUrl: url }))}
+            />
           </div>
         </div>
 
