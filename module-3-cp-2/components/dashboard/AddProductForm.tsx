@@ -210,6 +210,7 @@ export default function AddProductForm() {
               id="add-image-upload"
               value={values.imageUrl}
               onChange={(url) => setValues((p) => ({ ...p, imageUrl: url }))}
+              token={token ?? ""}
             />
           </div>
         </div>

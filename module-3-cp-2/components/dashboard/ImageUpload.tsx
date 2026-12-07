@@ -7,9 +7,10 @@ interface ImageUploadProps {
   value: string;
   onChange: (url: string) => void;
   id?: string;
+  token: string;
 }
 
-export default function ImageUpload({ value, onChange, id = "image-upload" }: ImageUploadProps) {
+export default function ImageUpload({ value, onChange, id = "image-upload", token }: ImageUploadProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -31,7 +32,11 @@ export default function ImageUpload({ value, onChange, id = "image-upload" }: Im
       const formData = new FormData();
       formData.append("file", file);
 
-      const res = await fetch("/api/upload", { method: "POST", body: formData });
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+        body: formData,
+      });
       const data = await res.json();
 
       if (!res.ok) {

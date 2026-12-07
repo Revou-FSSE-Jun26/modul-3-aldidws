@@ -17,6 +17,8 @@ export interface AuthState {
   logout: () => void;
 }
 
+const VALID_ROLES = new Set<string>(["admin", "customer"]);
+
 function readStoredUser(): User | null {
   if (typeof window === "undefined") return null;
   try {
@@ -27,7 +29,9 @@ function readStoredUser(): User | null {
       typeof parsed === "object" &&
       parsed !== null &&
       "role" in parsed &&
-      "email" in parsed
+      "email" in parsed &&
+      typeof (parsed as Record<string, unknown>).role === "string" &&
+      VALID_ROLES.has((parsed as Record<string, unknown>).role as string)
     ) {
       return parsed as User;
     }

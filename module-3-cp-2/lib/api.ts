@@ -557,57 +557,6 @@ export async function createOrder(
   return mapOrder(data.order);
 }
 
-// --- Upload ----------------------------------------------------------------
-
-export interface UploadImageResult {
-  url: string;
-  public_id: string;
-}
-
-export async function uploadProductImage(
-  file: File,
-  token: string,
-): Promise<UploadImageResult> {
-  const url = `${API_BASE_URL}/upload/product-image`;
-
-  const formData = new FormData();
-  formData.append("image", file);
-
-  let res: Response;
-  try {
-    res = await fetch(url, {
-      method: "POST",
-      headers: authHeader(token),
-      body: formData,
-      cache: "no-store",
-    });
-  } catch {
-    throw new ApiError(
-      "Unable to reach the server. Check your connection and try again.",
-      0,
-      `Unable to connect to the API at ${url}.`,
-    );
-  }
-
-  if (!res.ok) {
-    const technicalMessage = `Request to ${url} failed with status ${res.status}.`;
-    let backendMessage: string | null = null;
-    try {
-      const parsed = (await res.json()) as { message?: string } | null;
-      backendMessage = parsed?.message ?? null;
-    } catch {
-      backendMessage = null;
-    }
-    throw new ApiError(
-      backendMessage ?? `Upload failed with status ${res.status}.`,
-      res.status,
-      technicalMessage,
-    );
-  }
-
-  return (await res.json()) as UploadImageResult;
-}
-
 // --- Admin -----------------------------------------------------------------
 
 /** Same endpoint as getMyOrders (/orders). The backend applies role-based filtering: admins receive all orders, customers receive only their own. Kept as a separate function for call-site clarity. */

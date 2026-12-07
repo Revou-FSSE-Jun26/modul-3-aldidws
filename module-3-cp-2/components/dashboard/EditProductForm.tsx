@@ -392,6 +392,7 @@ export default function EditProductForm({ product, onSubmit, onCancel }: EditPro
               id="edit-image-upload"
               value={values.imageUrl}
               onChange={(url) => { setValues((p) => ({ ...p, imageUrl: url })); setSaved(false); }}
+              token={token ?? ""}
             />
           </div>
         </div>

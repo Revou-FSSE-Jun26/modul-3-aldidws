@@ -29,7 +29,7 @@ toast.error("Product is out of stock");
 return;
 }
 
-addItem({ id, name, price }, quantity);
+addItem({ id, name, price, stock }, quantity);
 toast.success(`${name} added to cart`);
 
 setAdded(true);
