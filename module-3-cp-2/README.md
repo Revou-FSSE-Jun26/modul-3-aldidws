@@ -14,7 +14,7 @@ The app is built entirely on the Next.js App Router and talks to an external RES
 
 ### Storefront
 
-- **Home** — landing view with an auto-advancing image carousel (HeroSlider), a benefits bar, a **vehicle fitment selector** (brand → series → model → engine), and a featured product grid with live search, category filter, and sort.
+- **Home** — landing view with an auto-advancing image carousel (HeroSlider), a benefits bar, a **vehicle fitment selector** (brand → series → model → engine), and a featured product grid with live search, category filter, and a sort dropdown (featured / name / price ascending / price descending).
 - **Product listing** (`/products`) — full catalog with **live search filtering** as you type.
 - **Product detail** (`/products/[id]`) — per-product page with an "add to cart" action; unknown ids resolve to a `not-found` state.
 - **Category listing** (`/categories`) — browse all categories, then view the products within each one (`/categories/[categories_id]`).
@@ -27,14 +27,15 @@ The app is built entirely on the Next.js App Router and talks to an external RES
 - A **4-step vehicle selector** on the home page lets users pick brand → series → model → engine to filter the product catalog to compatible parts.
 - Fitment data is resolved per-product from the API response (`fitments` field) with a local fallback lookup (`PRODUCT_FITMENT` in `product-fitment.ts`).
 - Products with no fitment data are treated as universal and hidden when a vehicle is selected; products whose fitment matches the selection are surfaced.
-- Vehicle options are driven by `vehicle-data.tsx` (`VEHICLE_DATA`, `CAR_BRANDS`).
+- Vehicle options are driven by `vehicle-data.ts` (`VEHICLE_DATA`, `CAR_BRANDS`) — currently a BMW-only hierarchy (series → models → engines).
 
 ### Authentication & account
 
 - **Register** (`/register`) and **Login** (`/login`) — backed by the auth API, with a show/hide password field.
 - **Profile** (`/profile`) — signed-in user details, with optional server-side token re-verification.
 - **Role-aware UI** — admin vs. customer navigation and access, derived from the user's role.
-- Session (token + user) is now secured via `httpOnly` cookies set by Next.js Route Handlers (`app/api/auth/login/route.ts`, `app/api/auth/register/route.ts`), so the auth token is not readable by JavaScript (XSS protection). The user profile is cached in `localStorage` for fast client-side reads.
+- **Route protection** — `proxy.ts` (the Next.js proxy/middleware file) redirects unauthenticated visitors from `/dashboard/*` to `/login` with a `redirect` back-path. The `AdminGuard` component additionally blocks non-admin users inside the dashboard layout.
+- Session handling: login/register go through Next.js Route Handlers (`app/api/auth/login`, `app/api/auth/register`) that set the token in an **httpOnly cookie** (server-side reads, e.g. `/api/upload`), while the token is also mirrored in `localStorage` (under `token`) so client-side calls (orders, checkout) can send `Authorization: Bearer` headers. The user object is cached in `localStorage` (under `user`) for fast client reads. `POST/DELETE /api/auth/session` can set/clear the cookie for external callers, and `/api/auth/logout` clears the session.
 
 ### Orders
 
@@ -44,7 +45,7 @@ The app is built entirely on the Next.js App Router and talks to an external RES
 ### Admin dashboard
 
 - **Dashboard overview** (`/dashboard`) — stats summary, guarded for admin users via `AdminGuard`.
-- **Product management** — create, edit, and delete products (`/dashboard/products`, `/dashboard/products/[id]`).
+- **Product management** — create, edit, and delete products (`/dashboard/products`, `/dashboard/products/[id]`), with image upload through the admin-only `/api/upload` route (Cloudinary).
 - **Category management** — create, edit, and delete categories (`/dashboard/categories`, `/dashboard/categories/[categories_id]`).
 - **Order management** — review and manage orders (`/dashboard/orders`, `/dashboard/orders/[order_id]`).
 
@@ -54,17 +55,18 @@ The app is built entirely on the Next.js App Router and talks to an external RES
 
 ## Technologies used
 
-- **Next.js 16** (App Router, Turbopack) — routing, server/client components, data fetching, route-level loading/error/not-found states.
+- **Next.js 16** (App Router, Turbopack) — routing, server/client components, data fetching, route-level loading/error/not-found states, and route handlers for auth and uploads.
 - **React 19** — UI components and client interactivity.
 - **TypeScript 5** — typed components, API clients, and shared types in `lib/types.ts`.
 - **Tailwind CSS 4** — styling.
 - **`lucide-react`** — icon set used across UI components.
 - **`react-hot-toast`** — toast notifications for user-facing feedback (form submissions, errors).
 - **`next/navigation`** — client-side routing primitives (`useRouter`, `usePathname`, `useSearchParams`, `useParams`, `notFound`, `redirect`) used across search, auth, cart, checkout, and dashboard flows.
-- **`localStorage`** — user cache (under `user`) and cart persistence (under `cart`).
+- **Cloudinary** — server-side image upload for admin product images (via `/api/upload`, credentials kept server-only).
+- **`localStorage`** — token and user cache (under `token` / `user`) and cart persistence (under `cart`).
 - **`NEXT_PUBLIC_API_BASE_URL`** / **`NEXT_PUBLIC_AUTH_BASE_URL`** — public environment variables pointing the catalog and auth API clients at the backend.
-- **Playwright** — end-to-end test suite covering auth, cart, categories, checkout, home, navigation, products, and protected routes.
-- **Vercel** — deployment platform. The app is deployed via the Vercel Next.js integration; environment variables (`NEXT_PUBLIC_API_BASE_URL`, `NEXT_PUBLIC_AUTH_BASE_URL`) are configured in the Vercel project settings.
+- **Playwright** — end-to-end test suites (repository-root `tests/` and in-app `e2e/`).
+- **Vercel** — deployment platform. The app is deployed via the Vercel Next.js integration; environment variables (`NEXT_PUBLIC_API_BASE_URL`, `NEXT_PUBLIC_AUTH_BASE_URL`, and the Cloudinary secrets) are configured in the Vercel project settings.
 
 ## Getting started (run locally)
 
@@ -86,8 +88,11 @@ cp .env.example .env.local
 | --------------------------- | ----------------------------------------------------------- |
 | `NEXT_PUBLIC_API_BASE_URL`  | Base URL of the catalog API (products, categories, orders). |
 | `NEXT_PUBLIC_AUTH_BASE_URL` | Base URL of the auth API (login, register, profile).        |
+| `CLOUDINARY_CLOUD_NAME`     | Cloudinary cloud (server-only, used by `/api/upload`).      |
+| `CLOUDINARY_API_KEY`        | Cloudinary API key (server-only, used by `/api/upload`).    |
+| `CLOUDINARY_API_SECRET`     | Cloudinary API secret (server-only, used by `/api/upload`). |
 
-Both default to `https://revo-otoshop.onrender.com`. These are `NEXT_PUBLIC_*` values (exposed to the browser), so they must not contain secrets.
+Both API URLs default to `https://revo-otoshop.onrender.com`. The `NEXT_PUBLIC_*` values are exposed to the browser, so they must not contain secrets; the Cloudinary variables are read only on the server.
 
 ### 3. Run the development server
 
@@ -99,20 +104,33 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Available scripts
 
-| Script             | Description                    |
-| ------------------ | ------------------------------ |
-| `npm run dev`      | Start the development server.  |
-| `npm run build`    | Create a production build.     |
-| `npm run start`    | Serve the production build.    |
-| `npm run lint`     | Run ESLint.                    |
-| `npm run test:e2e` | Run the Playwright test suite. |
+| Script             | Description                                        |
+| ------------------ | -------------------------------------------------- |
+| `npm run dev`      | Start the development server.                      |
+| `npm run build`    | Create a production build.                         |
+| `npm run start`    | Serve the production build.                        |
+| `npm run lint`     | Run ESLint.                                        |
+| `npm run test:e2e` | Run the local `e2e/` Playwright suite (see below). |
 
-## Running the test suite (Playwright)
+## Running the test suites (Playwright)
 
-The end-to-end tests live in the **repository root** (one level above `module-3-cp-2/`), in `tests/`, and are driven by `playwright.config.ts`. The config starts two servers automatically before the suite runs:
+There are **two** Playwright setups in this repository:
 
-1. A dependency-free **mock API** (`tests/mock/server.mjs`) on port `4000`, so tests hit deterministic fixtures instead of the live backend.
-2. The **Next.js dev server** (`module-3-cp-2`) on port `3000`, with `NEXT_PUBLIC_API_BASE_URL` and `NEXT_PUBLIC_AUTH_BASE_URL` pointed at the mock.
+### 1. In-app suite — `module-3-cp-2/e2e/`
+
+Configured by `module-3-cp-2/playwright.config.ts` (`testDir: './e2e'`, Chromium only). The config starts **no** web server, so run the dev server first:
+
+```bash
+# in module-3-cp-2/
+npm run dev          # terminal 1
+npm run test:e2e     # terminal 2 (or: npx playwright test)
+```
+
+Specs: `admin`, `auth`, `bug-condition`, `preservation`, `routing`, `shopping`.
+
+### 2. Repository-root suite — `tests/`
+
+Configured by the root `playwright.config.ts` (`testDir: './tests'`, Chromium + Firefox + WebKit). The config auto-starts the Next.js dev server (`module-3-cp-2`, port 3000) with `NEXT_PUBLIC_API_BASE_URL` and `NEXT_PUBLIC_AUTH_BASE_URL` pointed at the **live** `https://revo-otoshop.onrender.com` backend — there is no mock API; tests depend on the live backend being reachable and on its data, so they may be flaky or require network access.
 
 From the **repository root**:
 
@@ -120,7 +138,7 @@ From the **repository root**:
 # 1. Install Playwright browsers once
 npx playwright install
 
-# 2. Run the full suite (starts the mock API + dev server automatically)
+# 2. Run the full suite (starts the dev server automatically)
 npx playwright test
 
 # View the HTML report after a run
@@ -141,7 +159,7 @@ npx playwright test --headed
 npx playwright test --ui
 ```
 
-Specs cover the main flows: `home`, `products`, `categories`, `cart`, `checkout`, `auth`, `navigation`, `page`, and `protected-routes`. The suite runs against Chromium, Firefox, and WebKit.
+Specs cover the main flows: `home`, `products`, `categories`, `cart`, `cart-stock-cap`, `checkout`, `auth`, `navigation`, `page`, `protected-routes`, and `admin-dashboard` (plus shared helpers in `tests/helpers.ts`).
 
 ## Screenshots
 
@@ -191,6 +209,13 @@ Screenshots of the main views live in [`docs/screenshots/`](./docs/screenshots).
 app/
   page.tsx            Home (HeroSlider carousel, vehicle selector, product grid)
   layout.tsx          Root layout (CartProvider, Header, Footer)
+  api/
+    auth/
+      login/route.ts      Sets httpOnly token cookie (login)
+      register/route.ts   Sets httpOnly token cookie (register)
+      logout/route.ts     Clears the session
+      session/route.ts    POST/DELETE — set/clear token cookie for external callers
+    upload/route.ts       Admin-only Cloudinary image upload
   about/              Static about page
   products/           Product list + [id] detail
   categories/         Category list + [categories_id] detail
@@ -205,11 +230,14 @@ app/
     products/         Product CRUD + [id] edit
     categories/       Category CRUD + [categories_id] edit
     orders/           Order management + [order_id] detail
+proxy.ts             Route guard (Next.js proxy/middleware) — redirects unauthenticated /dashboard/* to /login
 components/
-  layout/             Header, Footer, DashboardShell, MobileBottomNav
-  ui/                 Card, ProductCard, ProductGrid, HeroSlider, PasswordInput, ErrorState
+  layout/             Header, Footer, AppShell, DashboardShell, MobileBottomNav
+  ui/                 ProductCard, ProductGrid, HeroSlider, PasswordInput,
+                      ErrorState, Card, Field
   dashboard/          AddProductForm, EditProductForm, DeleteProductForm,
-                      AddCategoryForm, EditCategoryForm, DeleteCategoryForm
+                      AddCategoryForm, EditCategoryForm, DeleteCategoryForm,
+                      ImageUpload, DescriptionModal, ProductEditSection
   AdminGuard.tsx      Role guard — redirects non-admins to home
 context/
   CartContext.tsx     CartContext, CartProvider, CartItem
@@ -223,29 +251,31 @@ lib/
   product-fitment.ts  Fitment matching logic
   vehicle-data.ts     BMW vehicle hierarchy (brands -> series -> models -> engines)
   orderForm.ts        Order form types, validation, field configs
-e2e/
+e2e/                  Local Playwright suite (run with `npm run test:e2e`)
   bug-condition.spec.ts   Exploration tests (R3, R6, R8, A1, A7, A10, F8)
   preservation.spec.ts    Preservation tests (3.1-3.8)
   routing.spec.ts         Auth routes, titles, live search
   auth.spec.ts            Authentication flows
   admin.spec.ts           Admin dashboard flows
   shopping.spec.ts        Shopping flows
+tests/ (repo root)    Main Playwright suite — see "Running the test suites"
+playwright.config.ts  In-app e2e config (testDir ./e2e, Chromium)
 ```
 
 ## API notes
 
 - The catalog API returns wrapped responses (`{ products: [...] }`, `{ product: {...} }`, etc.). `lib/api.ts` unwraps these and maps fields such as `image_url` → `imageUrl` and `category_name` → `category`, and converts the string `price` into a number. API failures throw an `ApiError` carrying the HTTP status.
-- The `/orders` endpoint requires authentication (`Authorization: Bearer <token>`). Without a valid token the orders page surfaces an error state. Log in first to obtain a token (stored in `localStorage` after login/register).
+- The `/orders` endpoint requires authentication (`Authorization: Bearer <token>`). Without a valid token the orders page surfaces an error state. Log in first to obtain a token.
 - Order creation goes through `createOrder(...)`, and the admin dashboard uses `getAdminOrders(...)` and `getDashboardStats(...)`, all of which require a bearer token.
-- Authentication lives in `lib/auth.ts` (`register`, `login`, `getMe`) and `hooks/useAuth.ts`. `useAuth()` reads the user from a localStorage cache and an httpOnly cookie set by the Next.js route handlers; passing `useAuth(true)` re-verifies the token against `/me` and logs out on a 401. Admin-only UI is gated by `isAdmin` (derived from `user.role === "admin"`) and the `AdminGuard` component.
+- Authentication lives in `lib/auth.ts` (`register`, `login`, `getMe`) and `hooks/useAuth.ts`. Login and register pages call the Next.js route handlers, which set an **httpOnly `token` cookie** and return the token to the client; the client mirrors the token and user in `localStorage` (keys `token` and `user`) so client-side API calls can attach bearer headers. Passing `useAuth(true)` re-verifies the token against `/me` and logs out on a 401. Admin-only UI is gated by `isAdmin` (derived from `user.role === "admin"`) plus the `AdminGuard` component and the `proxy.ts` route guard.
 - The cart is entirely client-side. `context/CartContext.tsx` exposes a `CartProvider` (wired up in the root layout) and `hooks/useCart.ts` provides the `useCart()` hook, persisting the cart to `localStorage` under the `cart` key so it survives reloads.
-- The auth token is stored in an `httpOnly` cookie set by the server-side route handlers, so it is not accessible to JavaScript. The user object is cached in `localStorage` (under `user`) for fast client reads.
+- Product images: admin forms upload through `POST /api/upload`, which authenticates via the httpOnly cookie (or bearer header), requires the admin role, and uploads to Cloudinary using server-only credentials.
 - Product fitment data comes from the API's `fitments` field on each product. `lib/product-fitment.ts` normalizes this data and provides a local SKU-based fallback (`PRODUCT_FITMENT`) for products whose API response lacks fitment entries. `lib/vehicle-data.ts` holds the full vehicle hierarchy (brands → series → models → engines) used by the home page selector.
 
 ## Deploy on Vercel
 
 The app is deployed on Vercel and live at **[https://revo-otoshop.vercel.app](https://revo-otoshop.vercel.app)**.
 
-It is deployed via the [Vercel Platform](https://vercel.com/new) Next.js integration. Remember to set `NEXT_PUBLIC_API_BASE_URL` and `NEXT_PUBLIC_AUTH_BASE_URL` in the project's environment variables.
+It is deployed via the [Vercel Platform](https://vercel.com/new) Next.js integration. Remember to set `NEXT_PUBLIC_API_BASE_URL`, `NEXT_PUBLIC_AUTH_BASE_URL`, and the `CLOUDINARY_*` secrets in the project's environment variables.
 
 See the [Next.js deployment docs](https://nextjs.org/docs/app/building-your-application/deploying) for details.

@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Card from "@/components/ui/Card";
 import ErrorState from "@/components/ui/ErrorState";
-import { getOrder } from "@/lib/api";
+import { getOrder, getPaymentToken } from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
 import type { Order } from "@/lib/types";
 
@@ -17,6 +17,8 @@ export default function OrdersDetailPage() {
   const [order, setOrder] = useState<Order | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [notFound, setNotFound] = useState(false);
+  const [payError, setPayError] = useState<string | null>(null);
+  const [paying, setPaying] = useState(false);
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -24,40 +26,60 @@ export default function OrdersDetailPage() {
     }
   }, [status, router]);
 
-  useEffect(() => {
-    if (status === "loading" || status === "unauthenticated" || !token) {
-      return;
-    }
-
-    let cancelled = false;
-
-    async function load(authToken: string) {
+  const loadOrder = useCallback(
+    async (authToken: string) => {
       setError(null);
       setOrder(null);
       setNotFound(false);
       try {
         const data = await getOrder(orderId, authToken);
-        if (cancelled) return;
         if (!data) {
           setNotFound(true);
         } else {
           setOrder(data);
         }
       } catch (err) {
-        if (!cancelled) {
-          setError(
-            err instanceof Error ? err.message : "Failed to load order.",
-          );
-        }
+        setError(err instanceof Error ? err.message : "Failed to load order.");
       }
+    },
+    [orderId],
+  );
+
+  useEffect(() => {
+    if (status === "loading" || status === "unauthenticated" || !token) {
+      return;
     }
+    void loadOrder(token);
+  }, [status, token, loadOrder]);
 
-    void load(token);
-
-    return () => {
-      cancelled = true;
-    };
-  }, [status, token, orderId]);
+  async function handlePayNow() {
+    if (!token) return;
+    setPayError(null);
+    setPaying(true);
+    try {
+      const paymentData = await getPaymentToken(orderId, token);
+      window.snap.pay(paymentData.token, {
+        onSuccess: () => {
+          void loadOrder(token);
+        },
+        onPending: () => {
+          void loadOrder(token);
+        },
+        onError: () => {
+          setPayError("Payment failed. Please try again.");
+          setPaying(false);
+        },
+        onClose: () => {
+          setPaying(false);
+        },
+      });
+    } catch (err) {
+      setPayError(
+        err instanceof Error ? err.message : "Could not initiate payment.",
+      );
+      setPaying(false);
+    }
+  }
 
   const loading =
     status === "loading" ||
@@ -126,6 +148,23 @@ export default function OrdersDetailPage() {
                 Rp {order.total.toLocaleString("id-ID")}
               </span>
             </div>
+
+            {order.status === "pending" && (
+              <div className="flex flex-col gap-2 border-t border-black/10 pt-3 dark:border-white/15">
+                {payError && (
+                  <p className="text-sm text-red-500" role="alert">
+                    {payError}
+                  </p>
+                )}
+                <button
+                  onClick={() => void handlePayNow()}
+                  disabled={paying}
+                  className="w-full rounded-xl bg-[#17365d] py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#1e4a7a] active:bg-[#122a4a] disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {paying ? "Opening payment…" : "Pay Now"}
+                </button>
+              </div>
+            )}
           </Card>
 
           {order.items && order.items.length > 0 && (

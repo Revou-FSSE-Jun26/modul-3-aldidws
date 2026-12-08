@@ -1,0 +1,9 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    "Cookie missing HttpOnly — The token cookie is set via document.cookie in both login and register, keeping it readable by any JavaScript on the page. This preserves the full XSS credential-theft vector. Set the cookie server-side from a Next.js Route Handler (/api/auth/login) so it can carry HttpOnly; Secure; SameSite=Strict.",
+    "Dead Authorization header path in middleware — The middleware falls back to request.headers.get('Authorization') if no cookie is present, but no client code sends that header during page navigation. A request with a non-empty but invalid bearer token and no cookie bypasses the redirect. Remove it, or restrict it to a separate matcher serving API routes.",
+    "Logout cookie deletion missing SameSite — The logout clears token=; path=/; max-age=0 without SameSite=Strict, while the creation side sets SameSite=Strict. Some browsers may treat the deletion as targeting a different cookie entry. Add SameSite=Strict to the deletion line."
+  ],
+  "reviewDoc": "c:\\Users\\aldid\\Documents\\module-3-aldidws\\modul-3-aldidws\\.agents\\tasks\\fix-security\\review.md"
+}

@@ -5,13 +5,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/hooks/useCart";
 import { useAuth } from "@/hooks/useAuth";
-import { createOrder } from "@/lib/api";
+import { createOrder, getPaymentToken } from "@/lib/api";
 import {
   type FormValues,
   type FormErrors,
   EMPTY_FORM,
   FIELDS,
-  parseAmount,
   validate,
 } from "@/lib/orderForm";
 
@@ -34,9 +33,7 @@ export default function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const shippingCost = parseAmount(values.shipping_cost);
-  const discount = parseAmount(values.discount);
-  const grandTotal = Math.max(0, totalPrice + shippingCost - discount);
+  const grandTotal = totalPrice;
 
   function handleChange(
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -67,7 +64,7 @@ export default function CheckoutPage() {
 
     setSubmitting(true);
     try {
-      await createOrder(
+      const order = await createOrder(
         {
           recipientName: values.recipient_name.trim(),
           recipientPhone: values.recipient_phone.trim(),
@@ -75,8 +72,6 @@ export default function CheckoutPage() {
           shippingCity: values.shipping_city.trim(),
           shippingProvince: values.shipping_province.trim(),
           shippingPostalCode: values.shipping_postal_code.trim(),
-          shippingCost,
-          discount,
           customerNote: values.customer_note.trim() || undefined,
           items: items.map((item) => ({
             productId: item.id,
@@ -86,8 +81,27 @@ export default function CheckoutPage() {
         token,
       );
 
-      clear();
-      router.push("/orders");
+      const orderId = order.id;
+      const paymentData = await getPaymentToken(orderId, token);
+      const snapToken = paymentData.token;
+
+      window.snap.pay(snapToken, {
+        onSuccess: () => {
+          clear();
+          router.push(`/orders/${orderId}`);
+        },
+        onPending: () => {
+          clear();
+          router.push(`/orders/${orderId}`);
+        },
+        onError: () => {
+          setSubmitError("Payment failed. Please try again.");
+          setSubmitting(false);
+        },
+        onClose: () => {
+          setSubmitting(false);
+        },
+      });
     } catch (err) {
       setSubmitError(
         err instanceof Error
@@ -250,14 +264,6 @@ export default function CheckoutPage() {
                 <div className="flex items-center justify-between text-slate-500">
                   <span>Subtotal ({totalItems} item{totalItems === 1 ? "" : "s"})</span>
                   <span>Rp {totalPrice.toLocaleString("id-ID")}</span>
-                </div>
-                <div className="flex items-center justify-between text-slate-500">
-                  <span>Shipping</span>
-                  <span>Rp {shippingCost.toLocaleString("id-ID")}</span>
-                </div>
-                <div className="flex items-center justify-between text-slate-500">
-                  <span>Discount</span>
-                  <span>&minus; Rp {discount.toLocaleString("id-ID")}</span>
                 </div>
               </div>
 

@@ -517,8 +517,6 @@ export interface CreateOrderInput {
   shippingCity: string;
   shippingProvince: string;
   shippingPostalCode: string;
-  shippingCost: number;
-  discount: number;
   customerNote?: string;
   items: CreateOrderItemInput[];
 }
@@ -536,8 +534,6 @@ export async function createOrder(
       shipping_province: input.shippingProvince,
       shipping_postal_code: input.shippingPostalCode,
     },
-    shipping_cost: input.shippingCost,
-    discount: input.discount,
     customer_note: input.customerNote ?? "",
     items: input.items.map((item) => ({
       product_id: item.productId,
@@ -548,6 +544,29 @@ export async function createOrder(
   const data = await writeFetch<{ order: RawOrder }>('/orders', 'POST', payload, token);
 
   return mapOrder(data.order);
+}
+
+export async function getPaymentToken(
+  orderId: string | number,
+  token: string,
+): Promise<{ token: string; payment_url: string }> {
+  return writeFetch<{ token: string; payment_url: string }>(
+    `/payments/token/${orderId}`,
+    "POST",
+    undefined,
+    token,
+  );
+}
+
+export async function getPaymentStatus(
+  orderId: string | number,
+  token: string,
+): Promise<{ payment_status: unknown }> {
+  const data = await apiFetch<{ payment_status: unknown }>(
+    `/payments/status/${orderId}`,
+    { headers: authHeader(token) },
+  );
+  return data;
 }
 
 // --- Admin -----------------------------------------------------------------

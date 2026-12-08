@@ -4,6 +4,7 @@ import "./globals.css";
 
 import { Suspense } from "react";
 import { Toaster } from "react-hot-toast";
+import Script from "next/script";
 
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -46,6 +47,11 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col">
         <Toaster />
+        <Script
+          src="https://app.sandbox.midtrans.com/snap/snap.js"
+          strategy="afterInteractive"
+          data-client-key={process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY}
+        />
 
         <CartProvider>
           {/* Header lives outside Suspense so usePathname() resolves correctly */}

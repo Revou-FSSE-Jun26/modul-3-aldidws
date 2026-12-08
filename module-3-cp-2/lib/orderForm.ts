@@ -7,8 +7,6 @@ export interface FormValues {
   shipping_city: string;
   shipping_province: string;
   shipping_postal_code: string;
-  shipping_cost: string;
-  discount: string;
   customer_note: string;
 }
 
@@ -21,8 +19,6 @@ export const EMPTY_FORM: FormValues = {
   shipping_city: "",
   shipping_province: "",
   shipping_postal_code: "",
-  shipping_cost: "0",
-  discount: "0",
   customer_note: "",
 };
 
@@ -45,8 +41,6 @@ export const FIELDS: FieldConfig[] = [
   { name: "shipping_city", label: "City" },
   { name: "shipping_province", label: "Province" },
   { name: "shipping_postal_code", label: "Postal code", type: "text" },
-  { name: "shipping_cost", label: "Shipping cost (Rp)", type: "number" },
-  { name: "discount", label: "Discount (Rp)", type: "number" },
   {
     name: "customer_note",
     label: "Customer note",
@@ -91,14 +85,6 @@ export function validate(values: FormValues): FormErrors {
     errors.shipping_postal_code = "Postal code is required.";
   } else if (!POSTAL_PATTERN.test(values.shipping_postal_code.trim())) {
     errors.shipping_postal_code = "Enter a valid postal code.";
-  }
-
-  if (values.shipping_cost.trim() && Number(values.shipping_cost) < 0) {
-    errors.shipping_cost = "Shipping cost cannot be negative.";
-  }
-
-  if (values.discount.trim() && Number(values.discount) < 0) {
-    errors.discount = "Discount cannot be negative.";
   }
 
   return errors;
