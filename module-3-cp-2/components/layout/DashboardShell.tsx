@@ -146,7 +146,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
       {/* ── Mobile bottom nav ─────────────────────────────────── */}
       <nav
         aria-label="Dashboard bottom navigation"
-        className="fixed inset-x-0 bottom-0 z-40 flex h-14 items-center justify-around bg-slate-800 px-2 lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 flex h-16 items-center justify-around border-t border-slate-700 bg-slate-800 px-2 lg:hidden"
       >
         {NAV_ITEMS.map(({ href, label, icon: Icon, exact }) => {
           const active = isActive(href, exact);
@@ -155,11 +155,11 @@ export default function DashboardShell({ children }: { children: React.ReactNode
               key={href}
               href={href}
               aria-current={active ? "page" : undefined}
-              className={`flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-medium transition-colors ${
+              className={`flex flex-col items-center gap-0.5 text-[10px] font-medium transition-colors ${
                 active ? "text-amber-400" : "text-slate-400 hover:text-slate-200"
               }`}
             >
-              <Icon size={20} strokeWidth={1.75} aria-hidden />
+              <Icon size={22} aria-hidden />
               <span>{label}</span>
             </Link>
           );
@@ -168,11 +168,11 @@ export default function DashboardShell({ children }: { children: React.ReactNode
         <Link
           href="/profile"
           aria-current={isActive("/profile", false) ? "page" : undefined}
-          className={`flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-medium transition-colors ${
+          className={`flex flex-col items-center gap-0.5 text-[10px] font-medium transition-colors ${
             isActive("/profile", false) ? "text-amber-400" : "text-slate-400 hover:text-slate-200"
           }`}
         >
-          <UserRound size={20} strokeWidth={1.75} aria-hidden />
+          <UserRound size={22} aria-hidden />
           <span>Profile</span>
         </Link>
       </nav>
