@@ -262,6 +262,15 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
+            {isAuthenticated && (
+              <Link
+                href="/orders"
+                aria-current={isActiveRoute("/orders") ? "page" : undefined}
+                className={linkClass("/orders")}
+              >
+                Orders
+              </Link>
+            )}
           </nav>
 
           {/* Account (desktop) */}
@@ -350,6 +359,9 @@ export default function Header() {
             <>
               <Link href="/profile" className={linkClass("/profile")}>
                 My Account
+              </Link>
+              <Link href="/orders" className={linkClass("/orders")}>
+                Orders
               </Link>
               {isAdmin && (
                 <Link href="/dashboard" className={linkClass("/dashboard")}>
