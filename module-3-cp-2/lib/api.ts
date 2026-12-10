@@ -263,11 +263,12 @@ interface RawOrder {
 }
 
 function mapOrderItem(raw: RawOrderItem): OrderItem {
+  const price = Number(raw.price);
   return {
     productId: raw.product_id,
     productName: raw.product_name,
     quantity: raw.quantity,
-    price: Number(raw.price),
+    price: Number.isFinite(price) ? price : 0,
   };
 }
 
@@ -276,7 +277,7 @@ function mapOrder(raw: RawOrder): Order {
     id: raw.id,
     orderNumber: raw.order_number ?? undefined,
     customerName: raw.customer_name ?? raw.recipient_name ?? "",
-    total: Number(raw.total),
+    total: Number.isFinite(Number(raw.total)) ? Number(raw.total) : 0,
     status: raw.status as OrderStatus,
     createdAt: raw.created_at ?? undefined,
     recipientName: raw.recipient_name ?? undefined,
