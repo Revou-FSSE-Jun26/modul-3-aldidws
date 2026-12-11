@@ -17,6 +17,9 @@ import {
 const FIELD_CLASS =
   "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm placeholder:text-slate-400 outline-none transition-colors focus:border-[#17365d] focus:bg-white focus:ring-2 focus:ring-[#17365d]/10";
 
+const BUTTON_CLASS =
+  "mt-1 w-full rounded-xl bg-[#17365d] py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#1e4a7a] active:bg-[#122a4a] disabled:cursor-not-allowed disabled:opacity-50";
+
 export default function CheckoutPage() {
   const { items, totalItems, totalPrice, clear } = useCart();
   const { token, status } = useAuth(true);
@@ -167,7 +170,7 @@ export default function CheckoutPage() {
             <p className="text-sm text-slate-500">Your cart is empty, so there is nothing to check out.</p>
             <Link
               href="/products"
-              className="mt-1 rounded-xl bg-[#17365d] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#1e4a7a] active:bg-[#122a4a]"
+              className={BUTTON_CLASS}
             >
               Browse products
             </Link>
@@ -254,9 +257,9 @@ export default function CheckoutPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-1 w-full rounded-xl bg-[#17365d] py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#1e4a7a] active:bg-[#122a4a] disabled:cursor-not-allowed disabled:opacity-50"
+                className={BUTTON_CLASS}
               >
-                {submitting ? "Placing order…" : "Place order"}
+                {submitting ? "Processing payment…" : "Proceed to payment"}
               </button>
             </form>
           </div>

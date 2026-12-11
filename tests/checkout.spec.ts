@@ -29,7 +29,7 @@ test.describe('Checkout', () => {
     await expect(page.locator('#recipient_name')).toBeVisible();
     await expect(page.locator('#shipping_address')).toBeVisible();
     await expect(
-      page.getByRole('button', { name: 'Place order' }),
+      page.getByRole('button', { name: 'Proceed to payment' }),
     ).toBeVisible();
   });
 
@@ -38,7 +38,7 @@ test.describe('Checkout', () => {
     await page.getByRole('button', { name: /^Add to Cart/ }).first().click();
 
     await page.goto('/checkout');
-    await page.getByRole('button', { name: 'Place order' }).click();
+    await page.getByRole('button', { name: 'Proceed to payment' }).click();
 
     await expect(
       page.getByText('Recipient name is required.'),
@@ -60,7 +60,7 @@ test.describe('Checkout', () => {
     await page.locator('#shipping_city').fill('Jakarta');
     await page.locator('#shipping_province').fill('DKI');
     await page.locator('#shipping_postal_code').fill('xy');
-    await page.getByRole('button', { name: 'Place order' }).click();
+    await page.getByRole('button', { name: 'Proceed to payment' }).click();
 
     await expect(page.getByText('Enter a valid phone number.')).toBeVisible();
     await expect(page.getByText('Enter a valid postal code.')).toBeVisible();
@@ -77,7 +77,7 @@ test.describe('Checkout', () => {
     await page.locator('#shipping_city').fill('Jakarta');
     await page.locator('#shipping_province').fill('DKI Jakarta');
     await page.locator('#shipping_postal_code').fill('12345');
-    await page.getByRole('button', { name: 'Place order' }).click();
+    await page.getByRole('button', { name: 'Proceed to payment' }).click();
 
     await expect(page).toHaveURL(/\/login\?redirect=/);
   });
@@ -111,7 +111,7 @@ test.describe('Checkout', () => {
     await page.locator('#shipping_city').fill('Jakarta');
     await page.locator('#shipping_province').fill('DKI Jakarta');
     await page.locator('#shipping_postal_code').fill('12345');
-    await page.getByRole('button', { name: 'Place order' }).click();
+    await page.getByRole('button', { name: 'Proceed to payment' }).click();
 
     // Lands on the orders page with the newly created order visible.
     await expect(page).toHaveURL(/\/orders/);
