@@ -49,9 +49,13 @@ The app is built entirely on the Next.js App Router and talks to an external RES
 - **Category management** — create, edit, and delete categories (`/dashboard/categories`, `/dashboard/categories/[categories_id]`).
 - **Order management** — review and manage orders (`/dashboard/orders`, `/dashboard/orders/[order_id]`).
 
+### AI Customer Service widget
+
+- A **floating "Ask AI CS" button** (`components/CsFloat.tsx`) is pinned to the bottom-right corner of every page and opens the adaCS chat interface (`crm.adacode.ai/revo-otoshop/cs`) in a new tab.
+
 ### App Router states
 
-- Route-level `loading.tsx`, `error.tsx`, and `not-found` handling across the catalog and detail routes.
+- Route-level `loading.tsx`, `error.tsx`, and `not-found.tsx` handling across the catalog and detail routes.
 
 ## Technologies used
 
@@ -259,6 +263,7 @@ components/
                       AddCategoryForm, EditCategoryForm, DeleteCategoryForm,
                       ImageUpload, DescriptionModal, ProductEditSection
   AdminGuard.tsx      Role guard — redirects non-admins to home
+  CsFloat.tsx         Floating AI CS button — opens adaCS chat in a new tab
 context/
   CartContext.tsx     CartContext, CartProvider, CartItem
 hooks/
