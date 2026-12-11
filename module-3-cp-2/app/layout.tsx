@@ -10,6 +10,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { ConditionalHeader, ConditionalFooter, ConditionalMain } from "@/components/layout/AppShell";
 import MobileBottomNav from "@/components/layout/MobileBottomNav";
+import { CsFloat } from "@/components/CsFloat";
 import { CartProvider } from "@/context/CartContext";
 
 const poppins = Poppins({
@@ -78,6 +79,8 @@ export default function RootLayout({
           <ConditionalFooter>
             <MobileBottomNav />
           </ConditionalFooter>
+
+          <CsFloat />
         </CartProvider>
       </body>
     </html>
