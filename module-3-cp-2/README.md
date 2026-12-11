@@ -185,6 +185,24 @@ Screenshots of the main views live in [`docs/screenshots/`](./docs/screenshots).
 
 ![Category listing page](./docs/screenshots/ss-category-listing-page.png)
 
+### Cart
+
+![Cart page](./docs/screenshots/ss-cart-page.png)
+
+### Checkout
+
+![Checkout page](./docs/screenshots/ss-checkout-page.png)
+
+### Orders
+
+![Orders page](./docs/screenshots/ss-orders-page.png)
+
+### Order detail & payment
+
+![Order detail page](./docs/screenshots/ss-orders-detail-page.png)
+
+![Payment](./docs/screenshots/ss-payment-orders.png)
+
 ### Register
 
 ![Register page](./docs/screenshots/ss-register-page.png)
@@ -197,11 +215,13 @@ Screenshots of the main views live in [`docs/screenshots/`](./docs/screenshots).
 
 ![Admin dashboard page](./docs/screenshots/ss-admin-dashboard-page.png)
 
-### Loading & error states
+### Loading, error & not-found states
 
 ![Loading state](./docs/screenshots/ss-loading-page.png)
 
-![Error state](./docs/screenshots/error-page.png)
+![Error state](./docs/screenshots/ss-error-page.png)
+
+![Not found](./docs/screenshots/ss-not-found-page.png)
 
 ## Project structure
 
