@@ -242,7 +242,8 @@ interface RawOrderItem {
   product_id: string | number;
   product_name: string;
   quantity: number;
-  price: string | number;
+  price?: string | number;
+  unit_price?: string | number;
 }
 
 interface RawOrder {
@@ -263,7 +264,8 @@ interface RawOrder {
 }
 
 function mapOrderItem(raw: RawOrderItem): OrderItem {
-  const price = Number(raw.price);
+  const rawPrice = raw.unit_price ?? raw.price;
+  const price = Number(rawPrice);
   return {
     productId: raw.product_id,
     productName: raw.product_name,
