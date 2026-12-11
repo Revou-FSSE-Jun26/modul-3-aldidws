@@ -20,6 +20,26 @@ export default function OrdersDetailPage() {
   const [payError, setPayError] = useState<string | null>(null);
   const [paying, setPaying] = useState(false);
 
+  // shortcut: window.snap type assumed from Midtrans docs, upgrade when @types/midtrans-snap exists
+  const snap =
+    typeof window !== "undefined"
+      ? (
+          window as unknown as {
+            snap?: {
+              pay: (
+                token: string,
+                options: {
+                  onSuccess?: () => void;
+                  onPending?: () => void;
+                  onError?: () => void;
+                  onClose?: () => void;
+                },
+              ) => void;
+            };
+          }
+        ).snap
+      : undefined;
+
   useEffect(() => {
     if (status === "unauthenticated") {
       router.replace("/login");
@@ -57,8 +77,13 @@ export default function OrdersDetailPage() {
     setPayError(null);
     setPaying(true);
     try {
+      if (!snap) {
+        setPayError("Payment is unavailable. Please refresh the page.");
+        setPaying(false);
+        return;
+      }
       const paymentData = await getPaymentToken(orderId, token);
-      window.snap.pay(paymentData.token, {
+      snap.pay(paymentData.token, {
         onSuccess: () => {
           void loadOrder(token);
         },
@@ -98,9 +123,7 @@ export default function OrdersDetailPage() {
         &larr; Back to orders
       </Link>
 
-      <h1 className="text-2xl font-bold tracking-tight">
-        Order #{orderId}
-      </h1>
+      <h1 className="text-2xl font-bold tracking-tight">Order #{orderId}</h1>
 
       {status === "loading" || loading ? (
         <p
@@ -138,8 +161,7 @@ export default function OrdersDetailPage() {
             </div>
             {order.createdAt && (
               <span className="text-sm text-foreground/60">
-                Placed on{" "}
-                {new Date(order.createdAt).toLocaleString("id-ID")}
+                Placed on {new Date(order.createdAt).toLocaleString("id-ID")}
               </span>
             )}
             <div className="flex items-center justify-between border-t border-black/10 pt-3 dark:border-white/15">

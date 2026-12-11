@@ -35,6 +35,26 @@ export default function CheckoutPage() {
 
   const grandTotal = totalPrice;
 
+  // shortcut: window.snap type assumed from Midtrans docs, upgrade when @types/midtrans-snap exists
+  const snap =
+    typeof window !== "undefined"
+      ? (
+          window as unknown as {
+            snap?: {
+              pay: (
+                token: string,
+                options: {
+                  onSuccess?: () => void;
+                  onPending?: () => void;
+                  onError?: () => void;
+                  onClose?: () => void;
+                },
+              ) => void;
+            };
+          }
+        ).snap
+      : undefined;
+
   function handleChange(
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) {
@@ -85,7 +105,12 @@ export default function CheckoutPage() {
       const paymentData = await getPaymentToken(orderId, token);
       const snapToken = paymentData.token;
 
-      window.snap.pay(snapToken, {
+      if (!snap) {
+        setSubmitError("Payment is unavailable. Please refresh the page.");
+        setSubmitting(false);
+        return;
+      }
+      snap.pay(snapToken, {
         onSuccess: () => {
           clear();
           router.push(`/orders/${orderId}`);
